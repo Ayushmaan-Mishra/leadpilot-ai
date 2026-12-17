@@ -16,7 +16,7 @@ def health() -> dict:
         "status": "ok",
         "service": settings.app_name,
         "version": settings.app_version,
-        "phase": 4,
+        "phase": 5,
         "llm_provider": settings.llm_provider,
         "demo_mode": settings.demo_mode,
         "gemini_model": settings.gemini_model or None,

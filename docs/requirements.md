@@ -49,7 +49,7 @@ Project: **LeadPilot AI — Agentic Lead Qualification & Automation CRM**
 
 ## Evaluation (Section 5)
 
-Deferred to preserve free quota — Phase 5 / eval harness.
+UI shell prepared in Phase 5 (**Evaluation has not been run**). Full harness deferred to Phase 6 to preserve free Gemini quota.
 
 ## Phase 4 messaging & booking assumptions
 
@@ -85,6 +85,17 @@ When extraction fails, LeadPilot records `scoring_unavailable` / label `Unavaila
 - Automated tests + live API verification script
 - Docs updated
 
-## Remaining (Phase 5+)
+## Phase 5 complete checklist
 
-Complete CRM dashboard UI, full evaluation harness (≥30 leads), demo video, PRD/reflection polish.
+- SaaS CRM shell (sidebar, top bar, simulated-integration disclosure)
+- Typed frontend API client (`NEXT_PUBLIC_API_BASE_URL`)
+- Overview KPIs/charts from live `/api/crm/stats`
+- All Leads + lead detail with working mutations
+- Pipeline, Conversations, Bookings, Lead Simulator
+- Human Review, Error Queue, Workflows, Audit, Settings
+- Evaluation empty state for Phase 6 JSON
+- Minimal backend extensions: expanded stats, `/api/settings/public`, `/api/conversations`
+
+## Remaining (Phase 6+)
+
+Full evaluation harness (≥30 leads), demo video, PRD/reflection polish.

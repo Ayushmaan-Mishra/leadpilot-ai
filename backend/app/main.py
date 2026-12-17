@@ -1,4 +1,4 @@
-"""LeadPilot AI FastAPI application entrypoint (Phase 4)."""
+"""LeadPilot AI FastAPI application entrypoint (Phase 5)."""
 
 from contextlib import asynccontextmanager
 import logging
@@ -29,8 +29,9 @@ def create_app() -> FastAPI:
         title=settings.app_name,
         version=settings.app_version,
         description=(
-            "Agentic Lead Qualification & Automation CRM — Phase 4: "
-            "simulated outbound actions, consultation booking, follow-ups, "
+            "Agentic Lead Qualification & Automation CRM — Phase 5: "
+            "CRM dashboard metrics API, public settings, and conversation hub; "
+            "plus Phase 4 simulated outbound actions, booking, follow-ups, "
             "rate limits, and human handover. Local synthetic-data demo — "
             "do not expose unauthenticated admin endpoints publicly. "
             "No real email/IG/WhatsApp/Meet delivery."

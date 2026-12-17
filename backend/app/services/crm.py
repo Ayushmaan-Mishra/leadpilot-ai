@@ -13,6 +13,9 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.domain.enums import (
+    ActionStatus,
+    BookingStatus,
+    DeliveryStatus,
     ErrorCategory,
     ErrorResolution,
     IdentityType,
@@ -35,6 +38,7 @@ from app.models.crm import (
     ScoreHistory,
     WebhookEvent,
 )
+from app.models.phase4 import Booking, OutboundAction
 from app.schemas.lead import NormalisedLead
 from app.schemas.qualification import QualificationExtraction
 from app.services.audit import write_audit
@@ -699,6 +703,24 @@ def lead_to_dict(lead: Lead) -> dict[str, Any]:
     }
 
 
+_FUNNEL_STATUSES = (
+    LeadStatus.NEW,
+    LeadStatus.QUALIFYING,
+    LeadStatus.AWAITING_CLARIFICATION,
+    LeadStatus.SCORED,
+    LeadStatus.FOLLOW_UP_SENT,
+    LeadStatus.BOOKING_PENDING,
+    LeadStatus.MEETING_BOOKED,
+    LeadStatus.HUMAN_REVIEW,
+    LeadStatus.PARKED,
+    LeadStatus.CLOSED,
+)
+
+
+def _score_bucket_count(by_score: dict[Any, int], label: str) -> int:
+    return int(by_score.get(label, 0) or 0)
+
+
 def crm_stats(db: Session) -> dict[str, Any]:
     total = db.scalar(select(func.count()).select_from(Lead)) or 0
     by_status = dict(
@@ -717,10 +739,154 @@ def crm_stats(db: Session) -> dict[str, Any]:
             ErrorQueueItem.resolution_status == ErrorResolution.OPEN.value
         )
     ) or 0
+
+    hot_leads = _score_bucket_count(by_score, ScoreLabel.HOT.value)
+    warm_leads = _score_bucket_count(by_score, ScoreLabel.WARM.value)
+    cold_leads = _score_bucket_count(by_score, ScoreLabel.COLD.value)
+
+    meetings_booked = db.scalar(
+        select(func.count(func.distinct(Lead.id)))
+        .select_from(Lead)
+        .outerjoin(Booking, Booking.lead_id == Lead.id)
+        .where(
+            (Lead.status == LeadStatus.MEETING_BOOKED.value)
+            | (Booking.status == BookingStatus.CONFIRMED.value)
+        )
+    ) or 0
+
+    outbound_rows = db.scalars(select(Message).where(Message.direction == "outbound")).all()
+    messages_delivered = sum(
+        1
+        for m in outbound_rows
+        if (m.metadata_json or {}).get("delivery_status", DeliveryStatus.SENT_SIMULATED.value)
+        != DeliveryStatus.FAILED.value
+    )
+
+    action_outcomes = dict(
+        db.execute(select(OutboundAction.status, func.count()).group_by(OutboundAction.status)).all()
+    )
+    actions_completed = int(action_outcomes.get(ActionStatus.COMPLETED.value, 0) or 0)
+    actions_failed = int(action_outcomes.get(ActionStatus.FAILED.value, 0) or 0)
+    actions_pending = int(action_outcomes.get(ActionStatus.PENDING.value, 0) or 0) + int(
+        action_outcomes.get(ActionStatus.PROCESSING.value, 0) or 0
+    )
+    actions_suppressed = int(action_outcomes.get(ActionStatus.SUPPRESSED.value, 0) or 0)
+
+    by_source = dict(
+        db.execute(select(Lead.primary_source, func.count()).group_by(Lead.primary_source)).all()
+    )
+
+    today = utcnow().date()
+    window_start = today - timedelta(days=13)
+    day_counts: dict[str, int] = {
+        (window_start + timedelta(days=i)).isoformat(): 0 for i in range(14)
+    }
+    for day_val, cnt in db.execute(
+        select(func.date(Lead.created_at), func.count())
+        .where(func.date(Lead.created_at) >= window_start.isoformat())
+        .group_by(func.date(Lead.created_at))
+    ).all():
+        if day_val is not None:
+            day_counts[str(day_val)] = int(cnt)
+
+    activity_by_day = [{"date": d, "count": day_counts[d]} for d in sorted(day_counts.keys())]
+
+    funnel: dict[str, int] = {
+        s.value: int(by_status.get(s.value, 0) or 0) for s in _FUNNEL_STATUSES
+    }
+    for status, cnt in by_status.items():
+        if status not in funnel:
+            funnel[status] = int(cnt)
+
+    recent_lead_rows = db.scalars(
+        select(Lead).order_by(Lead.created_at.desc()).limit(8)
+    ).all()
+    recent_activity_rows = db.scalars(
+        select(LeadActivity).order_by(LeadActivity.created_at.desc()).limit(12)
+    ).all()
+
     return {
         "leads_total": total,
         "by_status": by_status,
         "by_score_label": by_score,
         "open_reviews": open_reviews,
         "open_errors": open_errors,
+        "hot_leads": hot_leads,
+        "warm_leads": warm_leads,
+        "cold_leads": cold_leads,
+        "meetings_booked": meetings_booked,
+        "messages_delivered": messages_delivered,
+        "actions_completed": actions_completed,
+        "actions_failed": actions_failed,
+        "actions_pending": actions_pending,
+        "actions_suppressed": actions_suppressed,
+        "by_source": by_source,
+        "activity_by_day": activity_by_day,
+        "funnel": funnel,
+        "action_outcomes": action_outcomes,
+        "recent_leads": [lead_to_dict(r) for r in recent_lead_rows],
+        "recent_activities": [
+            {
+                "id": r.id,
+                "lead_id": r.lead_id,
+                "activity_type": r.activity_type,
+                "summary": r.summary,
+                "created_at": r.created_at.isoformat() if r.created_at else None,
+            }
+            for r in recent_activity_rows
+        ],
     }
+
+
+def list_conversation_leads(
+    db: Session,
+    *,
+    limit: int = 50,
+    offset: int = 0,
+) -> dict[str, Any]:
+    """Leads that have at least one message, ordered by most recent message."""
+    ranked = (
+        select(
+            Message.lead_id,
+            func.max(Message.created_at).label("last_message_at"),
+            func.count(Message.id).label("message_count"),
+        )
+        .group_by(Message.lead_id)
+        .subquery()
+    )
+    rows = db.execute(
+        select(ranked.c.lead_id, ranked.c.last_message_at, ranked.c.message_count)
+        .order_by(ranked.c.last_message_at.desc())
+        .offset(offset)
+        .limit(limit)
+    ).all()
+
+    items: list[dict[str, Any]] = []
+    for lead_id, last_at, msg_count in rows:
+        lead = db.get(Lead, lead_id)
+        if lead is None:
+            continue
+        last_msg = db.scalar(
+            select(Message)
+            .where(Message.lead_id == lead_id)
+            .order_by(Message.created_at.desc())
+            .limit(1)
+        )
+        preview = ""
+        if last_msg and last_msg.body:
+            preview = last_msg.body[:200] + ("..." if len(last_msg.body) > 200 else "")
+        items.append(
+            {
+                "lead_id": lead.id,
+                "customer_name": lead.customer_name,
+                "company": lead.company,
+                "score_label": lead.score_label,
+                "status": lead.status,
+                "primary_source": lead.primary_source,
+                "opted_out": lead.opted_out,
+                "last_message_preview": preview,
+                "last_message_at": last_at.isoformat() if last_at else None,
+                "message_count": int(msg_count),
+            }
+        )
+    return {"items": items, "limit": limit, "offset": offset}

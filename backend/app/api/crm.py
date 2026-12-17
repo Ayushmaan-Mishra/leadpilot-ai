@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.config import get_settings
 from app.core.database import get_db
 from app.domain.enums import ErrorResolution, LeadStatus, ReviewStatus
 from app.models.crm import (
@@ -26,6 +27,7 @@ from app.services.crm import (
     apply_score_to_lead,
     crm_stats,
     lead_to_dict,
+    list_conversation_leads,
     mark_opted_out,
     new_correlation_id,
     transition_lead_status,
@@ -300,6 +302,41 @@ def opt_out_lead(lead_id: int, body: OptOutRequest, db: Session = Depends(get_db
 @router.get("/api/crm/stats")
 def stats(db: Session = Depends(get_db)) -> dict[str, Any]:
     return crm_stats(db)
+
+
+@router.get("/api/settings/public")
+def settings_public() -> dict[str, Any]:
+    s = get_settings()
+    return {
+        "llm_provider": s.llm_provider,
+        "gemini_model": s.gemini_model,
+        "demo_mode": s.demo_mode,
+        "qualification_prompt_version": s.qualification_prompt_version,
+        "scoring_version": s.scoring_rubric_version,
+        "hot_threshold": s.hot_score_min,
+        "warm_threshold": s.warm_score_min,
+        "automation_confidence_threshold": s.automation_confidence_threshold,
+        "max_outreach_per_24h": s.max_outreach_per_24h,
+        "max_warm_followups_per_24h": s.max_warm_followups_per_24h,
+        "max_transactional_replies_per_24h": s.max_transactional_replies_per_24h,
+        "max_clarifying_questions": s.max_clarifying_questions,
+        "clarification_expiry_hours": s.clarification_expiry_hours,
+        "consultation_duration_minutes": s.consultation_duration_minutes,
+        "business_timezone": s.business_timezone,
+        "simulated_messaging": True,
+        "simulated_calendar": True,
+        "phase": 5,
+        "app_version": s.app_version,
+    }
+
+
+@router.get("/api/conversations")
+def list_conversations(
+    db: Session = Depends(get_db),
+    limit: int = Query(50, ge=1, le=200),
+    offset: int = Query(0, ge=0),
+) -> dict[str, Any]:
+    return list_conversation_leads(db, limit=limit, offset=offset)
 
 
 @router.get("/api/reviews")
