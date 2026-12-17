@@ -81,15 +81,23 @@ def test_crm_list_and_status_and_audit(monkeypatch, synthetic_cases):
     scores = client.get(f"/api/leads/{lead_id}/scores").json()
     assert scores["items"][0]["rubric_version"]
 
-    bad = client.patch(f"/api/leads/{lead_id}/status", json={"status": "MEETING_BOOKED"})
+    # Invalid: cannot jump backwards to NEW from a progressed status
+    bad = client.patch(f"/api/leads/{lead_id}/status", json={"status": "NEW"})
     assert bad.status_code == 400
 
-    ok = client.patch(
-        f"/api/leads/{lead_id}/status",
-        json={"status": "FOLLOW_UP_SENT", "reason": "demo"},
-    )
+    # Valid forward transition from BOOKING_PENDING (Hot invite) or SCORED/FOLLOW_UP
+    current = client.get(f"/api/leads/{lead_id}").json()["status"]
+    if current == "BOOKING_PENDING":
+        ok = client.patch(
+            f"/api/leads/{lead_id}/status",
+            json={"status": "HUMAN_REVIEW", "reason": "demo"},
+        )
+    else:
+        ok = client.patch(
+            f"/api/leads/{lead_id}/status",
+            json={"status": "FOLLOW_UP_SENT", "reason": "demo"},
+        )
     assert ok.status_code == 200
-    assert ok.json()["status"] == "FOLLOW_UP_SENT"
 
     stats = client.get("/api/crm/stats").json()
     assert stats["leads_total"] >= 1

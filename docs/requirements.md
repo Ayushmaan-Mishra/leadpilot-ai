@@ -26,48 +26,65 @@ Project: **LeadPilot AI — Agentic Lead Qualification & Automation CRM**
 | F1 | Multi-source normalise | **Done** (Phase 2/3) |
 | F2 | Schema-validated LLM + repair | **Done** (Phase 2) |
 | F3 | Store lead + history | **Done** (Phase 3 CRM) |
-| F4 | Status flow enforced in code | **Done** (Phase 3) |
+| F4 | Status flow enforced in code | **Done** (Phase 3/4) |
 | F5 | Hot/Warm/Cold + rubric | **Done** (Phase 3 + `docs/scoring_rubric.md`) |
-| F6 | Route by score | **Partial** — routing decisions persisted; execution in Phase 4 |
-| F7 | Clarifying questions | **Done** (Phase 2/3) |
+| F6 | Route by score + execute actions | **Done** (Phase 4 action engine; Gemini does not execute side effects) |
+| F7 | Clarifying questions | **Done** (Phase 4 multi-turn + expiry) |
 
 ## Reliability (4.2)
 
 | ID | Requirement | Status |
 |---|---|---|
 | R1 | Deduplication | **Done** (reliable identifiers only) |
-| R2 | Idempotency | **Done** (DB unique key + payload hash) |
-| R3 | Failure handling + error queue | **Done** (bounded retries; rate-limit not looped) |
-| R4 | Rate limits / opt-out | **Partial** — opt-out enforced; outbound caps in Phase 4 |
+| R2 | Idempotency | **Done** (webhooks, replies, actions, booking confirm) |
+| R3 | Failure handling + error queue | **Done** (bounded retries; delivery failures recoverable) |
+| R4 | Rate limits / opt-out | **Done** (persistent outreach/warm/transactional caps; opt-out + sensitive override) |
 | R5 | Audit log | **Done** (PII-masked) |
 
 ## Guardrails (4.3)
 
 | ID | Status |
 |---|---|
-| G1–G5 | **Done** (Phase 2/3) |
+| G1–G5 | **Done** (Phase 2–4); prompt-injection does not unlock outbound |
 
 ## Evaluation (Section 5)
 
-Deferred to preserve free quota — Phase 4/eval.
+Deferred to preserve free quota — Phase 5 / eval harness.
 
-## Phase 3 complete checklist
+## Phase 4 messaging & booking assumptions
 
-- Persistent CRM models + `scripts/init_db.py`
-- Deduplication + identity normalisation
-- Webhook idempotency with conflict handling
-- Deterministic scoring + confidence policy
-- Status machine
-- Audit / error / human review queues
-- Extended LangGraph CRM workflow
-- CRM APIs
-- Automated tests + limited real Gemini E2E
-- Docs updated
+- All outbound delivery is **simulated** (persisted + delivery IDs; clearly labelled).
+- Consultation duration default **30 minutes**, timezone **Asia/Kolkata**.
+- Hot leads receive an invitation only — booking requires **explicit customer acceptance** then slot selection.
+- Meeting records use a simulated Meet/Teams label; **`join_link` is always null** (no fabricated URLs).
+- Outreach: max **3** automated messages / lead / rolling 24h.
+- Warm unsolicited follow-up: max **1** / 24h.
+- Transactional booking replies: max **5** / 24h (needed so slot offers/confirmations are not blocked by outreach caps after the customer engages).
+- Clarification: max **2** questions / qualification cycle; expiry **24h** (demo time-skip without sleeps).
+- Cold default: **park**; nurture only when service fit justifies low-touch outreach.
+- Human feedback is stored for future evaluation — **does not** auto-retrain or change thresholds.
 
 ## Scoring-every-lead exception
 
-When extraction fails, LeadPilot records `scoring_unavailable` / label `Unavailable`, enqueues error + human review, and **does not fabricate** qualification fields. This is the documented exception to “score every lead” under LLM failure.
+When extraction fails, LeadPilot records `scoring_unavailable` / label `Unavailable`, enqueues error + human review, and **does not fabricate** qualification fields.
 
-## Phase 4 remaining
+## Phase 4 complete checklist
 
-Execute follow-ups / meeting booking (simulated), CRM dashboard UI, full evaluation harness (≥30 leads), demo video, PRD/reflection polish.
+- Action execution engine + outbox
+- Simulated messaging provider interface
+- Versioned message templates
+- Hot consultation booking workflow
+- Warm follow-up + requalification path
+- Cold park / nurture
+- Clarification lifecycle + demo expiry
+- Customer reply API (idempotent)
+- Persistent rate limits + opt-out/sensitive enforcement
+- Human handover accept + feedback
+- Safe `phase4_v1` migration (backup + additive)
+- Phase 4 APIs documented in Swagger
+- Automated tests + live API verification script
+- Docs updated
+
+## Remaining (Phase 5+)
+
+Complete CRM dashboard UI, full evaluation harness (≥30 leads), demo video, PRD/reflection polish.

@@ -1,0 +1,50 @@
+{
+  "version": "messages_v1",
+  "templates": {
+    "hot_consultation_invite_v1": {
+      "en": "Hi {{name}}, thanks for reaching out{{company_clause}}. Based on your interest in {{service}}, would you like to book a 30-minute consultation? Reply YES to see available slots. (Simulated message — no real email/DM sent.)",
+      "hi": "नमस्ते {{name}}, {{service}} में आपकी रुचि के लिए धन्यवाद{{company_clause}}। क्या आप 30 मिनट की परामर्श कॉल बुक करना चाहेंगे? उपलब्ध स्लॉट देखने के लिए YES लिखकर जवाब दें। (सिम्युलेटेड संदेश)",
+      "hinglish": "Hi {{name}}, {{service}} ke liye thanks{{company_clause}}. 30-min consultation book karna chahoge? Available slots ke liye YES reply karo. (Simulated message)"
+    },
+    "warm_followup_v1": {
+      "en": "Hi {{name}}, thanks for your enquiry{{company_clause}} about {{service}}. {{missing_prompt}} We are happy to help when you are ready. (Simulated message)",
+      "hi": "नमस्ते {{name}}, {{service}} संबंधी आपकी पूछताछ के लिए धन्यवाद{{company_clause}}। {{missing_prompt}} (सिम्युलेटेड संदेश)",
+      "hinglish": "Hi {{name}}, {{service}} enquiry ke liye thanks{{company_clause}}. {{missing_prompt}} (Simulated message)"
+    },
+    "clarification_v1": {
+      "en": "{{question}}",
+      "hi": "{{question}}",
+      "hinglish": "{{question}}"
+    },
+    "slot_offer_v1": {
+      "en": "Great — here are available consultation slots (Asia/Kolkata, 30 min). Reply with a SLOT ID to reserve:\n{{slots_block}}\n(Simulated calendar — no real Meet/Teams link will be created.)",
+      "hi": "उपलब्ध परामर्श स्लॉट (एशिया/कोलकाता, 30 मिनट)। आरक्षित करने के लिए SLOT ID लिखकर जवाब दें:\n{{slots_block}}\n(सिम्युलेटेड कैलेंडर)",
+      "hinglish": "Available slots (Asia/Kolkata, 30 min). SLOT ID se reply karke reserve karo:\n{{slots_block}}\n(Simulated calendar)"
+    },
+    "booking_confirm_v1": {
+      "en": "Your consultation is confirmed (SIMULATED). Reference: {{booking_ref}}. When: {{when_local}}. Meeting: {{meeting_label}}. No real join link is issued in this demo.",
+      "hi": "आपका परामर्श पुष्ट है (सिम्युलेटेड)। संदर्भ: {{booking_ref}}। समय: {{when_local}}। {{meeting_label}}",
+      "hinglish": "Consultation confirm ho gaya (SIMULATED). Ref: {{booking_ref}}. Time: {{when_local}}. {{meeting_label}}"
+    },
+    "booking_reschedule_v1": {
+      "en": "We can reschedule your simulated consultation {{booking_ref}}. Reply YES to see new slots.",
+      "hi": "हम आपके सिम्युलेटेड परामर्श {{booking_ref}} को पुनर्निर्धारित कर सकते हैं। नए स्लॉट के लिए YES लिखें।",
+      "hinglish": "Simulated consultation {{booking_ref}} reschedule kar sakte hain. New slots ke liye YES likho."
+    },
+    "booking_cancel_v1": {
+      "en": "Your simulated consultation {{booking_ref}} has been cancelled. Reply if you would like to book again later.",
+      "hi": "आपका सिम्युलेटेड परामर्श {{booking_ref}} रद्द कर दिया गया है।",
+      "hinglish": "Simulated consultation {{booking_ref}} cancel ho gaya."
+    },
+    "nurture_v1": {
+      "en": "Hi {{name}}, thanks for exploring {{service}} with us. We will keep this light — reach out whenever you want to continue. (Simulated nurture)",
+      "hi": "नमस्ते {{name}}, {{service}} में रुचि रखने के लिए धन्यवाद। जब आप तैयार हों, संपर्क करें। (सिम्युलेटेड)",
+      "hinglish": "Hi {{name}}, {{service}} explore karne ke liye thanks. Jab ready ho, ping kar dena. (Simulated nurture)"
+    },
+    "handover_ack_v1": {
+      "en": "Thanks — a human teammate will review your request. You will not receive automated sales outreach while this is in human review. (Simulated acknowledgement)",
+      "hi": "धन्यवाद — एक मानव टीम सदस्य आपके अनुरोध की समीक्षा करेगा। (सिम्युलेटेड)",
+      "hinglish": "Thanks — human teammate aapki request review karega. Automated outreach nahi jayega. (Simulated)"
+    }
+  }
+}

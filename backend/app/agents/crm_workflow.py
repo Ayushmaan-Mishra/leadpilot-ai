@@ -104,6 +104,7 @@ class CRMWorkflowState(TypedDict, total=False):
     score_result: dict[str, Any] | None
     clarifying_questions: list[dict[str, Any]]
     routing_decision: str | None
+    executed_actions: list[dict[str, Any]]
     workflow_path: list[str]
     result: dict[str, Any] | None
     error: str | None
@@ -538,11 +539,17 @@ def scoring_node(state: CRMWorkflowState) -> dict[str, Any]:
             spam_or_noncommercial=spam,
         )
 
-        # Low confidence → human review regardless of score
+        # Low confidence → human review, except opt-out / park / clarification paths
         if (
             auto_conf < AUTOMATION_CONFIDENCE_THRESHOLD
             and not lead.opted_out
-            and score.routing_decision != RoutingDecision.SUPPRESS_OPTED_OUT
+            and score.routing_decision
+            not in {
+                RoutingDecision.SUPPRESS_OPTED_OUT,
+                RoutingDecision.PARK,
+                RoutingDecision.ASK_CLARIFICATION,
+                RoutingDecision.SUPPRESS_COMMUNICATION,
+            }
         ):
             score.routing_decision = RoutingDecision.HUMAN_REVIEW
             if "low_confidence_forces_human_review" not in score.overrides:
@@ -620,9 +627,10 @@ def scoring_node(state: CRMWorkflowState) -> dict[str, Any]:
 
 
 def routing_node(state: CRMWorkflowState) -> dict[str, Any]:
-    # Phase 3: prepare routing decision only — no real messages / bookings
+    """Phase 4: execute routing decisions via deterministic action engine (not Gemini)."""
     decision = state.get("routing_decision") or RoutingDecision.NO_ACTION.value
     db = db_module.SessionLocal()
+    executed: list[dict] = []
     try:
         lead = db.get(Lead, state["lead_id"])
         if lead is not None:
@@ -630,7 +638,7 @@ def routing_node(state: CRMWorkflowState) -> dict[str, Any]:
                 db,
                 lead.id,
                 activity_type="routing_decision",
-                summary=f"Routing decision prepared: {decision} (Phase 4 will execute)",
+                summary=f"Routing decision: {decision}",
                 details={
                     "decision": decision,
                     "clarifying_questions": state.get("clarifying_questions") or [],
@@ -638,19 +646,38 @@ def routing_node(state: CRMWorkflowState) -> dict[str, Any]:
                 },
                 correlation_id=state["correlation_id"],
             )
+            from app.services.actions import route_decision_to_actions
+
+            score_label = (state.get("score_result") or {}).get("score_label")
+            actions = route_decision_to_actions(
+                db,
+                lead,
+                decision,
+                correlation_id=state["correlation_id"],
+                webhook_event_id=state.get("webhook_event_id"),
+                clarifying_questions=state.get("clarifying_questions") or [],
+                score_label=score_label,
+            )
+            executed = [
+                {"action_id": a.id, "action_type": a.action_type, "status": a.status}
+                for a in actions
+            ]
             write_audit(
                 db,
                 correlation_id=state["correlation_id"],
                 event_type="recommended_action",
-                summary=f"Recommended action: {decision}",
+                summary=f"Action executed for: {decision}",
                 lead_id=lead.id,
                 webhook_event_id=state.get("webhook_event_id"),
-                payload={"decision": decision, "phase": 3, "executed": False},
+                payload={"decision": decision, "phase": 4, "executed": True, "actions": executed},
             )
             db.commit()
     finally:
         db.close()
-    return {"workflow_path": _path(state, "routing_decision")}
+    return {
+        "workflow_path": _path(state, "routing_decision"),
+        "executed_actions": executed,
+    }
 
 
 def audit_node(state: CRMWorkflowState) -> dict[str, Any]:
@@ -694,6 +721,7 @@ def audit_node(state: CRMWorkflowState) -> dict[str, Any]:
             "guardrails": state["guardrails"].model_dump() if state.get("guardrails") else None,
             "score": state.get("score_result"),
             "routing_decision": state.get("routing_decision"),
+            "executed_actions": state.get("executed_actions") or [],
             "clarifying_questions": state.get("clarifying_questions") or [],
             "automation_confidence": state.get("automation_confidence"),
             "confidence_factors": state.get("confidence_factors") or [],

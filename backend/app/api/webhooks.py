@@ -76,6 +76,7 @@ def _wrap_response(
         "webhook_event_id": result.get("webhook_event_id"),
         "workflow_path": result.get("workflow_path") or [],
         "identity_matched_on": result.get("identity_matched_on") or [],
+        "executed_actions": result.get("executed_actions") or [],
         "correlation_id": result.get("correlation_id"),
         "error": result.get("error"),
         "failure_reason": result.get("error"),

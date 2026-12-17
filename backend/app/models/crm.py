@@ -58,6 +58,8 @@ class Lead(Base):
     routing_decision: Mapped[str | None] = mapped_column(String(64), nullable=True)
     opted_out: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, index=True)
     scoring_unavailable: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    clarification_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    clarification_attempt: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     last_interaction_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
@@ -184,6 +186,7 @@ class Conversation(Base):
     lead_id: Mapped[int] = mapped_column(ForeignKey("leads.id", ondelete="CASCADE"), nullable=False, index=True)
     channel: Mapped[str] = mapped_column(String(64), nullable=False)
     external_thread_id: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    phase: Mapped[str] = mapped_column(String(64), nullable=False, default="idle")
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )

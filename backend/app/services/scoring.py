@@ -226,19 +226,31 @@ def compute_automation_confidence(
     return score, factors
 
 
-def default_routing(label: ScoreLabel, *, low_confidence: bool, needs_clarification: bool, opted_out: bool, sensitive: bool) -> RoutingDecision:
+def default_routing(
+    label: ScoreLabel,
+    *,
+    low_confidence: bool,
+    needs_clarification: bool,
+    opted_out: bool,
+    sensitive: bool,
+    force_park: bool = False,
+) -> RoutingDecision:
     if opted_out:
         return RoutingDecision.SUPPRESS_OPTED_OUT
-    if sensitive or low_confidence:
+    if sensitive:
         return RoutingDecision.HUMAN_REVIEW
+    if force_park or label == ScoreLabel.COLD:
+        # Cold defaults to park — do not spend clarification quota on low-intent leads
+        return RoutingDecision.PARK
+    # Clarification before low-confidence review — valuable incomplete leads should be asked
     if needs_clarification:
         return RoutingDecision.ASK_CLARIFICATION
+    if low_confidence:
+        return RoutingDecision.HUMAN_REVIEW
     if label == ScoreLabel.HOT:
         return RoutingDecision.BOOK_MEETING
     if label == ScoreLabel.WARM:
         return RoutingDecision.SEND_FOLLOW_UP
-    if label == ScoreLabel.COLD:
-        return RoutingDecision.NURTURE
     return RoutingDecision.HUMAN_REVIEW
 
 
@@ -314,15 +326,21 @@ def score_lead(
     )
 
     low_conf = automation_confidence < AUTOMATION_CONFIDENCE_THRESHOLD
+    force_park = spam_or_noncommercial or (
+        extraction is not None and extraction.service_fit == ServiceFit.OUT_OF_SCOPE
+    )
     routing = default_routing(
         label,
         low_confidence=low_conf,
         needs_clarification=needs_clarification,
         opted_out=opted_out,
         sensitive=sensitive,
+        force_park=force_park,
     )
-    if low_conf:
+    if low_conf and routing == RoutingDecision.HUMAN_REVIEW:
         overrides.append("low_confidence_forces_human_review")
+    if force_park:
+        overrides.append("out_of_scope_or_noncommercial_park")
 
     return ScoreResult(
         numerical_score=float(total),

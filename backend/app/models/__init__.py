@@ -15,6 +15,15 @@ from app.models.crm import (
     ScoreHistory,
     WebhookEvent,
 )
+from app.models.phase4 import (
+    Booking,
+    CalendarSlot,
+    CustomerReplyEvent,
+    FeedbackRecord,
+    LeadConversationState,
+    LeadMessageCounter,
+    OutboundAction,
+)
 
 __all__ = [
     "Base",
@@ -30,4 +39,11 @@ __all__ = [
     "AuditLog",
     "ErrorQueueItem",
     "SchemaMigration",
+    "OutboundAction",
+    "CalendarSlot",
+    "Booking",
+    "LeadConversationState",
+    "LeadMessageCounter",
+    "FeedbackRecord",
+    "CustomerReplyEvent",
 ]

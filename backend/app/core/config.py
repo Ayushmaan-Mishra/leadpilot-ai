@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./leadpilot.db"
     demo_mode: bool = True
     app_name: str = "LeadPilot AI"
-    app_version: str = "0.3.0"
+    app_version: str = "0.4.0"
 
     # Gemini / LLM controls
     llm_timeout_seconds: float = 30.0
@@ -39,6 +39,18 @@ class Settings(BaseSettings):
     warm_score_min: float = 40
     automation_confidence_threshold: float = 0.70
     error_max_retries: int = 3
+
+    # Phase 4 messaging / booking
+    business_timezone: str = "Asia/Kolkata"
+    consultation_duration_minutes: int = 30
+    clarification_expiry_hours: float = 24.0
+    max_outreach_per_24h: int = 3
+    max_warm_followups_per_24h: int = 1
+    max_transactional_replies_per_24h: int = 5
+    action_max_retries: int = 3
+    simulated_delivery_fail_rate: float = 0.0
+    slot_hold_minutes: int = 30
+    calendar_days_ahead: int = 10
 
     def resolved_database_url(self) -> str:
         """Resolve relative SQLite paths against the project root."""

@@ -32,9 +32,10 @@ Services deals close when there is a **clear problem**, **budget reality**, **ti
 
 1. **Non-commercial / out-of-scope / spam / homework** → Forced **Cold** (cannot be Hot even if other fields look strong).
 2. **Prompt-injection suspected** → Cap below Hot if the raw score would otherwise be Hot.
-3. **Automation confidence < 0.70** → Routing **human_review** regardless of Hot/Warm/Cold label (classification vs routing are distinct).
+3. **Automation confidence < 0.70** → Routing **human_review** for Hot/Warm (classification vs routing are distinct). Cold still **parks**.
 4. **Opt-out** → Routing `suppress_opted_out`; no automated outbound.
-5. **Needs clarification** → Routing `ask_clarification` when critical gaps remain.
+5. **Needs clarification** → Routing `ask_clarification` for Hot/Warm when critical gaps remain. **Cold defaults to park** (no clarification quota spent on low-intent leads).
+6. **Sensitive case** → Routing `human_review`; outbound suppressed pending review.
 
 ## Confidence policy (heuristic)
 

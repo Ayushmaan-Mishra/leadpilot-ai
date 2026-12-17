@@ -18,8 +18,9 @@ from app.core.config import get_settings  # noqa: E402
 
 def main() -> None:
     settings = get_settings()
-    print(f"Initialising schema {SCHEMA_VERSION}")
+    print(f"Initialising/migrating schema (current target: {SCHEMA_VERSION})")
     print(f"Database: {settings.resolved_database_url()}")
+    print("Safe additive migration — existing Phase 3 rows are preserved.")
     init_db()
     print("Done.")
 
