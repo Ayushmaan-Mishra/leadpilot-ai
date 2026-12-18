@@ -2,6 +2,17 @@
 
 LeadPilot is designed for a **local demo**. This guide covers an optional **public** deployment on **Vercel Hobby** (Next.js) + **Render Free** (FastAPI Docker) with **no paid plans**.
 
+## Quick checklist (~15 minutes, all free)
+
+1. **Render:** [dashboard.render.com](https://dashboard.render.com) → sign in with GitHub → **New Blueprint** → repo `Ayushmaan-Mishra/leadpilot-ai` → apply `render.yaml`.
+2. Set `GEMINI_API_KEY` on the service (free-tier `gemini-3.5-flash-lite`). Copy auto-generated `DEPLOYMENT_API_KEY` from the Render env tab.
+3. Note the Render URL, e.g. `https://leadpilot-api.onrender.com`. Wait for `/health` → `ok` (cold start can take ~1 minute).
+4. **Vercel:** [vercel.com/new](https://vercel.com/new) → import the same repo → **Root Directory** `frontend` → add env:
+   - `NEXT_PUBLIC_API_BASE_URL` = `/api/backend`
+   - `BACKEND_URL` = your Render URL (no trailing slash)
+   - `LEADPILOT_API_KEY` = same as Render `DEPLOYMENT_API_KEY`
+5. Deploy and put the Vercel production URL in the Prewise form and in `README.md` (Public deployment table).
+
 ## Architecture
 
 | Piece | Host | Notes |
