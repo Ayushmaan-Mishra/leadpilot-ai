@@ -4,7 +4,17 @@ A local CRM that qualifies Instagram and website enquiries for a small technolog
 
 This is a functional technical take-home and a local demonstration. Messaging, Instagram delivery, and calendar booking are simulated. It is not a production system.
 
-![Lead simulator](docs/screenshots/phase5-simulator.png)
+![Overview](docs/screenshots/overview.png)
+
+![Lead simulator](docs/screenshots/simulator.png)
+
+![Lead scoring](docs/screenshots/lead-detail.png)
+
+![Simulated booking](docs/screenshots/booking.png)
+
+![Evaluation baseline](docs/screenshots/evaluation.png)
+
+![Human review](docs/screenshots/human-review.png)
 
 ## Features
 
@@ -146,7 +156,7 @@ Fresh 10-case regression (`evaluation/datasets/post_benchmark_v1.json`), live Ge
 - 10/10 completed after one recovered 503. Accuracy 62.5% on 8 eligible cases. Hot precision 50%. Routing 9/10. Unauthorised outbound 0. Billed $0.
 - Opt-out suppressed. Injection stayed Hot and went to review.
 - PB04 still invited an influencer because the extraction called them a decision-maker. The gate cannot repair a wrong extraction.
-- PB08’s clarification was suppressed after the 503 recovery, and the status stayed `SCORED`.
+- PB08’s clarification was suppressed after the 503 recovery, and the status stayed `SCORED`. That saved result is unchanged. The code now sends one fallback question when the clarification list is empty, so a withheld invitation is no longer left `SCORED`.
 
 Notes: [evaluation/reports/post_benchmark/README.md](evaluation/reports/post_benchmark/README.md).
 
@@ -182,11 +192,15 @@ Integration tests call Gemini and use the key in `.env`.
 
 ## Limitations
 
-- No live Meta, WhatsApp, or Google Calendar integration
-- Confidence is a heuristic threshold of 0.70, not a calibrated probability
-- Evidence “validity” in the baseline means a quote string was present, not that it was checked against the source
-- Warm leads are still often extracted as commercially complete, so Hot precision stays low
-- Free-tier capacity is not a published guarantee. A 503 can pause a run; resume the same command
+This is a local demonstration, not a production system.
+
+- Instagram, email, WhatsApp, and calendar delivery are simulated. Nothing here sends a real message or creates a real meeting.
+- The evaluation set is synthetic. It is not production traffic.
+- Warm leads are still often extracted as commercially complete, so Hot precision stays low. An influencer can be invited when the extraction wrongly calls them the decision-maker.
+- Confidence is a heuristic threshold of 0.70, not a calibrated probability.
+- Evidence “validity” in the baseline means a quote string was present, not that it was checked against the source.
+- There is no production deployment. Docker Compose runs the same local demo.
+- Free-tier capacity is not a published guarantee. A 503 can pause a run; resume the same command.
 
 ## Later
 

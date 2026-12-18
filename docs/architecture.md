@@ -62,7 +62,8 @@ flowchart TD
   queue --> retry["Bounded retry"]
   retry --> ok["Complete"]
   retry --> review["Human review"]
-  sensitive["Opt-out, injection, or complaint"] --> review
+  injection["Injection or complaint"] --> review
+  opted["Opt-out"] --> suppress["Suppress communication"]
   review --> owner["Owner accepts and records feedback"]
 ```
 

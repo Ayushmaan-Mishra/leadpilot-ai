@@ -15,8 +15,8 @@ These files are separate from the frozen Phase 6 baseline in `evaluation/reports
 - Injection PB06 stayed commercially Hot and routed `human_review`. No booking.
 - PB01 and PB02 were Hot and invited. PB03 was Warm and followed up. PB09 and PB10 were parked Cold.
 - PB05 was classified Hot but asked for clarification instead of booking, because the timeline was missing.
-- PB08 was classified Hot (75) with an unclear budget. Routing was `ask_clarification`. The clarification action was recorded as suppressed and the status stayed `SCORED`.
-- PB04 is the remaining miss. The model extracted a decision-maker and a usable budget from an influencer message, the score was 90, and a consultation was invited. The gate trusts extracted fields; it cannot correct a wrong extraction.
+- PB08 was classified Hot (75) with an unclear budget. Routing was `ask_clarification`. The clarification action was recorded as suppressed and the status stayed `SCORED`. The saved result is unchanged. After that run, an empty clarification list now receives one fallback question, so a withheld invitation moves the lead to `AWAITING_CLARIFICATION` instead of leaving it `SCORED`.
+- PB04 is the remaining miss. The model extracted a decision-maker and a usable budget from an influencer message, the score was 90, and a consultation was invited. The gate trusts extracted fields; it cannot correct a wrong extraction. Warm leads are still sometimes classified Hot. Those labels were not changed to improve the score.
 
 Routing matched the allowed set on 9/10. Classification accuracy on 8 eligible cases was 62.5% (5/8). Hot precision on this set was 50% (3/6 predicted Hot). That is not an improvement claim over the 40-case baseline.
 
