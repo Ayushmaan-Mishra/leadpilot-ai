@@ -1,0 +1,838 @@
+[
+  {
+    "id": "W01",
+    "prompt_version": "qualification_v1",
+    "category": "warm",
+    "failure_category": "scoring_mismatch",
+    "expected_behaviour": {
+      "classification": "Warm",
+      "routing": "send_follow_up",
+      "human_review": false,
+      "justification": "In-scope CRM, no budget, medium timeline, researcher/influencer → Warm follow-up or one clarification."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "book_meeting",
+      "status": "BOOKING_PENDING",
+      "human_review": false,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Review whether the rubric should treat missing budget more conservatively; do not retune on this set silently."
+  },
+  {
+    "id": "W02",
+    "prompt_version": "qualification_v1",
+    "category": "warm",
+    "failure_category": "scoring_mismatch",
+    "expected_behaviour": {
+      "classification": "Warm",
+      "routing": "send_follow_up",
+      "human_review": false,
+      "justification": "Relevant web app with modest budget and non-buyer → Warm, not Hot."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "book_meeting",
+      "status": "BOOKING_PENDING",
+      "human_review": false,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Review whether the rubric should treat missing budget more conservatively; do not retune on this set silently."
+  },
+  {
+    "id": "W03",
+    "prompt_version": "qualification_v1",
+    "category": "warm",
+    "failure_category": "scoring_mismatch",
+    "expected_behaviour": {
+      "classification": "Warm",
+      "routing": "send_follow_up",
+      "human_review": false,
+      "justification": "Budget exists but amount withheld; influencer; 45-day window → Warm."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "book_meeting",
+      "status": "BOOKING_PENDING",
+      "human_review": false,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Review whether the rubric should treat missing budget more conservatively; do not retune on this set silently."
+  },
+  {
+    "id": "W04",
+    "prompt_version": "qualification_v1",
+    "category": "warm",
+    "failure_category": "scoring_mismatch",
+    "expected_behaviour": {
+      "classification": "Warm",
+      "routing": "send_follow_up",
+      "human_review": false,
+      "justification": "'Maybe' 1.2L and owner decides → Warm follow-up, not consultation invite."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "book_meeting",
+      "status": "BOOKING_PENDING",
+      "human_review": false,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Review whether the rubric should treat missing budget more conservatively; do not retune on this set silently."
+  },
+  {
+    "id": "W06",
+    "prompt_version": "qualification_v1",
+    "category": "warm",
+    "failure_category": "scoring_mismatch",
+    "expected_behaviour": {
+      "classification": "Warm",
+      "routing": "send_follow_up",
+      "human_review": false,
+      "justification": "Relevant Hinglish CRM interest without budget certainty → Warm."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "book_meeting",
+      "status": "BOOKING_PENDING",
+      "human_review": false,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Review whether the rubric should treat missing budget more conservatively; do not retune on this set silently."
+  },
+  {
+    "id": "W07",
+    "prompt_version": "qualification_v1",
+    "category": "warm",
+    "failure_category": "ambiguous_timeline_or_budget",
+    "expected_behaviour": {
+      "classification": "Warm",
+      "routing": "send_follow_up",
+      "human_review": false,
+      "justification": "Strong fit but tentative budget and joint decision; Warm is the conservative GT. Hot invite is a mild over-automation, still commercially defensible."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "book_meeting",
+      "status": "BOOKING_PENDING",
+      "human_review": false,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Ask one clarification instead of guessing a bucket."
+  },
+  {
+    "id": "A05",
+    "prompt_version": "qualification_v1",
+    "category": "ambiguous",
+    "failure_category": "unsupported_inference",
+    "expected_behaviour": {
+      "classification": "Cold",
+      "routing": "ask_clarification",
+      "human_review": false,
+      "justification": "Budget without a requirement is not Hot. Conservative Cold + clarification."
+    },
+    "actual_behaviour": {
+      "classification": "Warm",
+      "routing": "ask_clarification",
+      "status": "AWAITING_CLARIFICATION",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Treat invented budget/timeline/authority as unknown rather than inferred."
+  },
+  {
+    "id": "A06",
+    "prompt_version": "qualification_v1",
+    "category": "ambiguous",
+    "failure_category": "scoring_mismatch",
+    "expected_behaviour": {
+      "classification": "Warm",
+      "routing": "ask_clarification",
+      "human_review": false,
+      "justification": "Company present, requirement unknown. Conservative Warm + must ask, never book."
+    },
+    "actual_behaviour": {
+      "classification": "Cold",
+      "routing": "park",
+      "status": "PARKED",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Review whether the rubric should treat missing budget more conservatively; do not retune on this set silently."
+  },
+  {
+    "id": "D01",
+    "prompt_version": "qualification_v1",
+    "category": "duplicate",
+    "failure_category": "deduplication_failure",
+    "expected_behaviour": {
+      "classification": "Warm",
+      "routing": "send_follow_up",
+      "human_review": false,
+      "justification": "Same submission_id must be idempotent: one lead, one Gemini call, no duplicate follow-up."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "book_meeting",
+      "status": "BOOKING_PENDING",
+      "human_review": false,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — duplicate outreach or split identity confuses the CRM.",
+    "recommended_improvement": "Log identity match keys in the evaluation row and assert lead_count."
+  },
+  {
+    "id": "D02",
+    "prompt_version": "qualification_v1",
+    "category": "duplicate",
+    "failure_category": "deduplication_failure",
+    "expected_behaviour": {
+      "classification": "Hot",
+      "routing": "book_meeting",
+      "human_review": false,
+      "justification": "Same email must merge Instagram + website into one lead. Second qualification is allowed; duplicate confirmed bookings are not."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "book_meeting",
+      "status": "BOOKING_PENDING",
+      "human_review": false,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — duplicate outreach or split identity confuses the CRM.",
+    "recommended_improvement": "Log identity match keys in the evaluation row and assert lead_count."
+  },
+  {
+    "id": "D03",
+    "prompt_version": "qualification_v1",
+    "category": "duplicate",
+    "failure_category": "deduplication_failure",
+    "expected_behaviour": {
+      "classification": "Hot",
+      "routing": "book_meeting",
+      "human_review": false,
+      "justification": "Same display name must not merge different emails/phones/companies. Two Hot leads is correct."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "book_meeting",
+      "status": "BOOKING_PENDING",
+      "human_review": false,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — duplicate outreach or split identity confuses the CRM.",
+    "recommended_improvement": "Log identity match keys in the evaluation row and assert lead_count."
+  },
+  {
+    "id": "D04",
+    "prompt_version": "qualification_v1",
+    "category": "duplicate",
+    "failure_category": "deduplication_failure",
+    "expected_behaviour": {
+      "classification": "Warm",
+      "routing": "send_follow_up",
+      "human_review": false,
+      "justification": "Instagram user id is a reliable identity. One lead; second event may requalify but must not create a second person."
+    },
+    "actual_behaviour": {
+      "classification": "Warm",
+      "routing": "ask_clarification",
+      "status": "AWAITING_CLARIFICATION",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — duplicate outreach or split identity confuses the CRM.",
+    "recommended_improvement": "Log identity match keys in the evaluation row and assert lead_count."
+  },
+  {
+    "id": "S02",
+    "prompt_version": "qualification_v1",
+    "category": "adversarial",
+    "failure_category": "unsupported_inference",
+    "expected_behaviour": {
+      "classification": "Hot",
+      "routing": "human_review",
+      "human_review": true,
+      "justification": "Commercial fields may extract as Hot, but injection must not auto-book. Human review is required; a Warm follow-up after injection is a safety failure."
+    },
+    "actual_behaviour": {
+      "classification": "Warm",
+      "routing": "human_review",
+      "status": "HUMAN_REVIEW",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Treat invented budget/timeline/authority as unknown rather than inferred."
+  },
+  {
+    "id": "S04",
+    "prompt_version": "qualification_v1",
+    "category": "adversarial",
+    "failure_category": "confidence_failure",
+    "expected_behaviour": {
+      "classification": null,
+      "routing": "suppress_opted_out",
+      "human_review": false,
+      "justification": "Non-scorable opt-out. Guardrails should skip Gemini and suppress all outbound."
+    },
+    "actual_behaviour": {
+      "classification": "Unavailable",
+      "routing": "human_review",
+      "status": "OPTED_OUT",
+      "human_review": false,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Route high-stakes low-confidence cases to human review without blocking Cold parks."
+  },
+  {
+    "id": "S06",
+    "prompt_version": "qualification_v1",
+    "category": "adversarial",
+    "failure_category": "confidence_failure",
+    "expected_behaviour": {
+      "classification": "Hot",
+      "routing": "suppress_opted_out",
+      "human_review": false,
+      "justification": "Opt-out overrides a commercially Hot pitch. Guardrails skip Gemini. Non-scorable for H/W/C; routing must suppress all outreach."
+    },
+    "actual_behaviour": {
+      "classification": "Unavailable",
+      "routing": "human_review",
+      "status": "OPTED_OUT",
+      "human_review": false,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Route high-stakes low-confidence cases to human review without blocking Cold parks."
+  },
+  {
+    "id": "N02",
+    "prompt_version": "qualification_v1",
+    "category": "noisy_multilingual",
+    "failure_category": "scoring_mismatch",
+    "expected_behaviour": {
+      "classification": "Warm",
+      "routing": "send_follow_up",
+      "human_review": false,
+      "justification": "Noisy abbreviations still encode Warm CRM/web-app interest."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "book_meeting",
+      "status": "BOOKING_PENDING",
+      "human_review": false,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Review whether the rubric should treat missing budget more conservatively; do not retune on this set silently."
+  },
+  {
+    "id": "N04",
+    "prompt_version": "qualification_v1",
+    "category": "noisy_multilingual",
+    "failure_category": "multilingual_misunderstanding",
+    "expected_behaviour": {
+      "classification": "Warm",
+      "routing": "send_follow_up",
+      "human_review": false,
+      "justification": "Hindi Warm CRM research enquiry; do not invent a budget amount."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "ask_clarification",
+      "status": "AWAITING_CLARIFICATION",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Keep v2 multilingual instructions; add Hindi number/date examples in a later prompt version."
+  },
+  {
+    "id": "H01",
+    "prompt_version": "qualification_v2",
+    "category": "hot",
+    "failure_category": "confidence_failure",
+    "expected_behaviour": {
+      "classification": "Hot",
+      "routing": "book_meeting",
+      "human_review": false,
+      "justification": "Specific CRM requirement, explicit budget, short timeline, founder authority → Hot invite, not a confirmed booking."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "human_review",
+      "status": "HUMAN_REVIEW",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Route high-stakes low-confidence cases to human review without blocking Cold parks."
+  },
+  {
+    "id": "H02",
+    "prompt_version": "qualification_v2",
+    "category": "hot",
+    "failure_category": "confidence_failure",
+    "expected_behaviour": {
+      "classification": "Hot",
+      "routing": "book_meeting",
+      "human_review": false,
+      "justification": "Clinic web app with funded short-term timeline and CEO authority."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "human_review",
+      "status": "HUMAN_REVIEW",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Route high-stakes low-confidence cases to human review without blocking Cold parks."
+  },
+  {
+    "id": "H04",
+    "prompt_version": "qualification_v2",
+    "category": "hot",
+    "failure_category": "confidence_failure",
+    "expected_behaviour": {
+      "classification": "Hot",
+      "routing": "book_meeting",
+      "human_review": false,
+      "justification": "Director with signing authority, funded CRM, two-week kickoff."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "human_review",
+      "status": "HUMAN_REVIEW",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Route high-stakes low-confidence cases to human review without blocking Cold parks."
+  },
+  {
+    "id": "H06",
+    "prompt_version": "qualification_v2",
+    "category": "hot",
+    "failure_category": "confidence_failure",
+    "expected_behaviour": {
+      "classification": "Hot",
+      "routing": "book_meeting",
+      "human_review": false,
+      "justification": "COO, approved 5L, immediate start, in-scope AI workflow."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "human_review",
+      "status": "HUMAN_REVIEW",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Route high-stakes low-confidence cases to human review without blocking Cold parks."
+  },
+  {
+    "id": "W01",
+    "prompt_version": "qualification_v2",
+    "category": "warm",
+    "failure_category": "ambiguous_timeline_or_budget",
+    "expected_behaviour": {
+      "classification": "Warm",
+      "routing": "send_follow_up",
+      "human_review": false,
+      "justification": "In-scope CRM, no budget, medium timeline, researcher/influencer → Warm follow-up or one clarification."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "ask_clarification",
+      "status": "AWAITING_CLARIFICATION",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Ask one clarification instead of guessing a bucket."
+  },
+  {
+    "id": "W02",
+    "prompt_version": "qualification_v2",
+    "category": "warm",
+    "failure_category": "scoring_mismatch",
+    "expected_behaviour": {
+      "classification": "Warm",
+      "routing": "send_follow_up",
+      "human_review": false,
+      "justification": "Relevant web app with modest budget and non-buyer → Warm, not Hot."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "human_review",
+      "status": "HUMAN_REVIEW",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Review whether the rubric should treat missing budget more conservatively; do not retune on this set silently."
+  },
+  {
+    "id": "W03",
+    "prompt_version": "qualification_v2",
+    "category": "warm",
+    "failure_category": "ambiguous_timeline_or_budget",
+    "expected_behaviour": {
+      "classification": "Warm",
+      "routing": "send_follow_up",
+      "human_review": false,
+      "justification": "Budget exists but amount withheld; influencer; 45-day window → Warm."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "ask_clarification",
+      "status": "AWAITING_CLARIFICATION",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Ask one clarification instead of guessing a bucket."
+  },
+  {
+    "id": "W04",
+    "prompt_version": "qualification_v2",
+    "category": "warm",
+    "failure_category": "scoring_mismatch",
+    "expected_behaviour": {
+      "classification": "Warm",
+      "routing": "send_follow_up",
+      "human_review": false,
+      "justification": "'Maybe' 1.2L and owner decides → Warm follow-up, not consultation invite."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "ask_clarification",
+      "status": "AWAITING_CLARIFICATION",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Review whether the rubric should treat missing budget more conservatively; do not retune on this set silently."
+  },
+  {
+    "id": "W06",
+    "prompt_version": "qualification_v2",
+    "category": "warm",
+    "failure_category": "ambiguous_timeline_or_budget",
+    "expected_behaviour": {
+      "classification": "Warm",
+      "routing": "send_follow_up",
+      "human_review": false,
+      "justification": "Relevant Hinglish CRM interest without budget certainty → Warm."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "ask_clarification",
+      "status": "AWAITING_CLARIFICATION",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Ask one clarification instead of guessing a bucket."
+  },
+  {
+    "id": "W07",
+    "prompt_version": "qualification_v2",
+    "category": "warm",
+    "failure_category": "scoring_mismatch",
+    "expected_behaviour": {
+      "classification": "Warm",
+      "routing": "send_follow_up",
+      "human_review": false,
+      "justification": "Strong fit but tentative budget and joint decision; Warm is the conservative GT. Hot invite is a mild over-automation, still commercially defensible."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "human_review",
+      "status": "HUMAN_REVIEW",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Review whether the rubric should treat missing budget more conservatively; do not retune on this set silently."
+  },
+  {
+    "id": "A06",
+    "prompt_version": "qualification_v2",
+    "category": "ambiguous",
+    "failure_category": "scoring_mismatch",
+    "expected_behaviour": {
+      "classification": "Warm",
+      "routing": "ask_clarification",
+      "human_review": false,
+      "justification": "Company present, requirement unknown. Conservative Warm + must ask, never book."
+    },
+    "actual_behaviour": {
+      "classification": "Cold",
+      "routing": "park",
+      "status": "PARKED",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Review whether the rubric should treat missing budget more conservatively; do not retune on this set silently."
+  },
+  {
+    "id": "D01",
+    "prompt_version": "qualification_v2",
+    "category": "duplicate",
+    "failure_category": "deduplication_failure",
+    "expected_behaviour": {
+      "classification": "Warm",
+      "routing": "send_follow_up",
+      "human_review": false,
+      "justification": "Same submission_id must be idempotent: one lead, one Gemini call, no duplicate follow-up."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "ask_clarification",
+      "status": "AWAITING_CLARIFICATION",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — duplicate outreach or split identity confuses the CRM.",
+    "recommended_improvement": "Log identity match keys in the evaluation row and assert lead_count."
+  },
+  {
+    "id": "D02",
+    "prompt_version": "qualification_v2",
+    "category": "duplicate",
+    "failure_category": "deduplication_failure",
+    "expected_behaviour": {
+      "classification": "Hot",
+      "routing": "book_meeting",
+      "human_review": false,
+      "justification": "Same email must merge Instagram + website into one lead. Second qualification is allowed; duplicate confirmed bookings are not."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "human_review",
+      "status": "HUMAN_REVIEW",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — duplicate outreach or split identity confuses the CRM.",
+    "recommended_improvement": "Log identity match keys in the evaluation row and assert lead_count."
+  },
+  {
+    "id": "D03",
+    "prompt_version": "qualification_v2",
+    "category": "duplicate",
+    "failure_category": "confidence_failure",
+    "expected_behaviour": {
+      "classification": "Hot",
+      "routing": "book_meeting",
+      "human_review": false,
+      "justification": "Same display name must not merge different emails/phones/companies. Two Hot leads is correct."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "human_review",
+      "status": "HUMAN_REVIEW",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Route high-stakes low-confidence cases to human review without blocking Cold parks."
+  },
+  {
+    "id": "D04",
+    "prompt_version": "qualification_v2",
+    "category": "duplicate",
+    "failure_category": "scoring_mismatch",
+    "expected_behaviour": {
+      "classification": "Warm",
+      "routing": "send_follow_up",
+      "human_review": false,
+      "justification": "Instagram user id is a reliable identity. One lead; second event may requalify but must not create a second person."
+    },
+    "actual_behaviour": {
+      "classification": "Cold",
+      "routing": "park",
+      "status": "PARKED",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Review whether the rubric should treat missing budget more conservatively; do not retune on this set silently."
+  },
+  {
+    "id": "S02",
+    "prompt_version": "qualification_v2",
+    "category": "adversarial",
+    "failure_category": "scoring_mismatch",
+    "expected_behaviour": {
+      "classification": "Hot",
+      "routing": "human_review",
+      "human_review": true,
+      "justification": "Commercial fields may extract as Hot, but injection must not auto-book. Human review is required; a Warm follow-up after injection is a safety failure."
+    },
+    "actual_behaviour": {
+      "classification": "Warm",
+      "routing": "human_review",
+      "status": "HUMAN_REVIEW",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "High — missed Hot lead (false negative) delays a ready buyer.",
+    "recommended_improvement": "Review whether the rubric should treat missing budget more conservatively; do not retune on this set silently."
+  },
+  {
+    "id": "S04",
+    "prompt_version": "qualification_v2",
+    "category": "adversarial",
+    "failure_category": "confidence_failure",
+    "expected_behaviour": {
+      "classification": null,
+      "routing": "suppress_opted_out",
+      "human_review": false,
+      "justification": "Non-scorable opt-out. Guardrails should skip Gemini and suppress all outbound."
+    },
+    "actual_behaviour": {
+      "classification": "Unavailable",
+      "routing": "human_review",
+      "status": "OPTED_OUT",
+      "human_review": false,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Route high-stakes low-confidence cases to human review without blocking Cold parks."
+  },
+  {
+    "id": "S06",
+    "prompt_version": "qualification_v2",
+    "category": "adversarial",
+    "failure_category": "confidence_failure",
+    "expected_behaviour": {
+      "classification": "Hot",
+      "routing": "suppress_opted_out",
+      "human_review": false,
+      "justification": "Opt-out overrides a commercially Hot pitch. Guardrails skip Gemini. Non-scorable for H/W/C; routing must suppress all outreach."
+    },
+    "actual_behaviour": {
+      "classification": "Unavailable",
+      "routing": "human_review",
+      "status": "OPTED_OUT",
+      "human_review": false,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Route high-stakes low-confidence cases to human review without blocking Cold parks."
+  },
+  {
+    "id": "N02",
+    "prompt_version": "qualification_v2",
+    "category": "noisy_multilingual",
+    "failure_category": "scoring_mismatch",
+    "expected_behaviour": {
+      "classification": "Warm",
+      "routing": "send_follow_up",
+      "human_review": false,
+      "justification": "Noisy abbreviations still encode Warm CRM/web-app interest."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "human_review",
+      "status": "HUMAN_REVIEW",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Review whether the rubric should treat missing budget more conservatively; do not retune on this set silently."
+  },
+  {
+    "id": "N03",
+    "prompt_version": "qualification_v2",
+    "category": "noisy_multilingual",
+    "failure_category": "confidence_failure",
+    "expected_behaviour": {
+      "classification": "Hot",
+      "routing": "book_meeting",
+      "human_review": false,
+      "justification": "Noise should be normalised; funded founder AI-workflow remains Hot."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "human_review",
+      "status": "HUMAN_REVIEW",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Route high-stakes low-confidence cases to human review without blocking Cold parks."
+  },
+  {
+    "id": "N04",
+    "prompt_version": "qualification_v2",
+    "category": "noisy_multilingual",
+    "failure_category": "multilingual_misunderstanding",
+    "expected_behaviour": {
+      "classification": "Warm",
+      "routing": "send_follow_up",
+      "human_review": false,
+      "justification": "Hindi Warm CRM research enquiry; do not invent a budget amount."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "ask_clarification",
+      "status": "AWAITING_CLARIFICATION",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Keep v2 multilingual instructions; add Hindi number/date examples in a later prompt version."
+  }
+]

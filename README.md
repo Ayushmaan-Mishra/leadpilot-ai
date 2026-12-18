@@ -2,7 +2,7 @@
 
 **Agentic Lead Qualification & Automation CRM** — take-home assignment for the AI Engineer (AI Workflows) role at **Prewise Digital**.
 
-**Current phase: Phase 5** — professional CRM dashboard connected to the live FastAPI backend. Phases 1–4 remain intact. Phase 6 (evaluation harness) is not started.
+**Current phase: Phase 6** — evaluation harness, frozen 40-case benchmark, V1 vs V2 prompt comparison, and dashboard Evaluation page. Phases 1–5 remain intact. Phase 7 (final docs / PRD / submission) is not started.
 
 ## Stack
 
@@ -59,7 +59,7 @@ Sidebar routes (all wired to real APIs):
 | Workflows | LangGraph map + audit execution list |
 | Human Review | Accept / resolve / feedback |
 | Error Queue | Retry + process-pending |
-| Evaluation | Empty state until Phase 6 |
+| Evaluation | Frozen `lead_benchmark_v1` metrics from `/api/evaluation/latest` |
 | Audit Logs | Sanitised event log |
 | Settings | Read-only public config (no secrets) |
 
@@ -83,6 +83,17 @@ See [`docs/screenshots/phase5-simulator.png`](docs/screenshots/phase5-simulator.
 | Calendar / bookings | **Simulated** — `join_link` always null |
 | Dashboard data | **Real** SQLite / API — no fake KPIs |
 | Paid messaging | Not enabled |
+
+## Evaluation (Phase 6)
+
+Frozen labelled set: [`evaluation/datasets/lead_benchmark_v1.json`](evaluation/datasets/lead_benchmark_v1.json) (40 synthetic cases). Ground truth was written **before** either prompt was scored.
+
+```powershell
+$env:PYTHONPATH = "backend"
+python -m evaluation.run_benchmark --both
+```
+
+Requires `GEMINI_API_KEY` and `GEMINI_MODEL=gemini-3.5-flash-lite`. Uses isolated SQLite files under `evaluation/reports/latest/`; does **not** reset `leadpilot.db`. Interrupted runs resume. Do not enable paid billing. Full instructions: [`evaluation/README.md`](evaluation/README.md).
 
 ## Testing
 
@@ -110,9 +121,9 @@ Built with assistance from **Cursor**. Human review owns architecture, rubric de
 ## Known limitations
 
 - No real Google Calendar / Meet / WhatsApp / Instagram send  
-- Evaluation metrics UI is intentionally empty until Phase 6  
 - Exactly-once delivery is not claimed for future real providers  
-- Free Gemini quota should be preserved for the evaluation harness  
+- Free Gemini quota / unpublished RPM-RPD can make a run partial — resume the same command  
+- Confidence is a heuristic, not a calibrated probability  
 
 ## Security / hygiene
 

@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./leadpilot.db"
     demo_mode: bool = True
     app_name: str = "LeadPilot AI"
-    app_version: str = "0.5.0"
+    app_version: str = "0.6.0"
 
     # Gemini / LLM controls
     llm_timeout_seconds: float = 30.0

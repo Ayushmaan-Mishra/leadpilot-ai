@@ -37,7 +37,13 @@ from app.services.crm import (
     utcnow,
 )
 from app.services.messaging import get_messaging_provider
-from app.services.rate_limits import outreach_limit, transactional_limit, warm_followup_limit
+from app.services.rate_limits import (
+    RateLimitDecision,
+    outreach_limit,
+    release_consumption,
+    transactional_limit,
+    warm_followup_limit,
+)
 from app.services.status_machine import InvalidStatusTransition, allows_automated_outbound
 from app.services.templates import render_template
 
@@ -53,6 +59,16 @@ def _get_or_create_state(db: Session, lead_id: int) -> LeadConversationState:
         db.add(state)
         db.flush()
     return state
+
+
+def _reserve(limiter, db: Session, lead_id: int) -> RateLimitDecision:
+    """Reserve quota before send. Caller must release_consumption on failure."""
+    return limiter(db, lead_id, consume=True)
+
+
+def _release_reserved(db: Session, lead_id: int, *counter_types: str) -> None:
+    for counter_type in counter_types:
+        release_consumption(db, lead_id, counter_type)
 
 
 def _detect_language(lead: Lead) -> str:
@@ -279,7 +295,7 @@ def _dispatch(db: Session, lead: Lead, action: OutboundAction) -> dict[str, Any]
         state.phase = ConversationPhase.HUMAN_HANDOVER.value
         # Optional acknowledgement — only if not opted out
         if not lead.opted_out:
-            rl = transactional_limit(db, lead.id, consume=False)
+            rl = _reserve(transactional_limit, db, lead.id)
             if rl.allowed:
                 body, ver = render_template("handover_ack_v1", language=lang, name=lead.customer_name)
                 delivery = messaging.send(
@@ -291,9 +307,18 @@ def _dispatch(db: Session, lead: Lead, action: OutboundAction) -> dict[str, Any]
                     idempotency_key=f"{action.idempotency_key}:ack",
                     metadata={"template_version": ver},
                 )
-                if delivery.status.value != "failed":
-                    transactional_limit(db, lead.id, consume=True)
-                return {"review_opened": True, "delivery_id": delivery.delivery_id, "ack_status": delivery.status.value}
+                if delivery.status.value == "failed":
+                    _release_reserved(db, lead.id, "transactional")
+                    return {
+                        "review_opened": True,
+                        "delivery_id": delivery.delivery_id,
+                        "ack_status": delivery.status.value,
+                    }
+                return {
+                    "review_opened": True,
+                    "delivery_id": delivery.delivery_id,
+                    "ack_status": delivery.status.value,
+                }
         return {"review_opened": True}
 
     if at == ActionType.ASK_CLARIFICATION.value:
@@ -306,7 +331,7 @@ def _dispatch(db: Session, lead: Lead, action: OutboundAction) -> dict[str, Any]
             field = q.get("field") or f"q{len(sent)+1}"
             if field in asked:
                 continue
-            rl = outreach_limit(db, lead.id, consume=False)
+            rl = _reserve(outreach_limit, db, lead.id)
             if not rl.allowed:
                 return _suppress(action, rl.reason)  # type: ignore[return-value]
             body, ver = render_template(
@@ -325,8 +350,8 @@ def _dispatch(db: Session, lead: Lead, action: OutboundAction) -> dict[str, Any]
                 metadata={"field": field, "template_version": ver},
             )
             if delivery.status.value == "failed":
+                _release_reserved(db, lead.id, "outreach")
                 raise RuntimeError(delivery.error or "delivery_failed")
-            outreach_limit(db, lead.id, consume=True)
             asked.append(field)
             sent.append({"field": field, "delivery_id": delivery.delivery_id, "text": body})
         if not sent and not questions:
@@ -348,11 +373,12 @@ def _dispatch(db: Session, lead: Lead, action: OutboundAction) -> dict[str, Any]
         return {"questions_sent": sent, "expires_at": expires.isoformat()}
 
     if at == ActionType.SEND_FOLLOW_UP.value:
-        rl = warm_followup_limit(db, lead.id, consume=False)
+        rl = _reserve(warm_followup_limit, db, lead.id)
         if not rl.allowed:
             return {"status": "suppressed", "reason": rl.reason}
-        rl2 = outreach_limit(db, lead.id, consume=False)
+        rl2 = _reserve(outreach_limit, db, lead.id)
         if not rl2.allowed:
+            _release_reserved(db, lead.id, "warm_followup")
             return {"status": "suppressed", "reason": rl2.reason}
         missing = payload.get("missing_prompt")
         body, ver = render_template(
@@ -373,9 +399,8 @@ def _dispatch(db: Session, lead: Lead, action: OutboundAction) -> dict[str, Any]
             metadata={"template_version": ver},
         )
         if delivery.status.value == "failed":
+            _release_reserved(db, lead.id, "warm_followup", "outreach")
             raise RuntimeError(delivery.error or "delivery_failed")
-        warm_followup_limit(db, lead.id, consume=True)
-        outreach_limit(db, lead.id, consume=True)
         state.phase = ConversationPhase.FOLLOW_UP_SENT.value
         try:
             transition_lead_status(
@@ -386,7 +411,7 @@ def _dispatch(db: Session, lead: Lead, action: OutboundAction) -> dict[str, Any]
         return {"delivery_id": delivery.delivery_id, "body": body}
 
     if at == ActionType.NURTURE.value:
-        rl = outreach_limit(db, lead.id, consume=False)
+        rl = _reserve(outreach_limit, db, lead.id)
         if not rl.allowed:
             return {"status": "suppressed", "reason": rl.reason}
         body, ver = render_template(
@@ -405,8 +430,8 @@ def _dispatch(db: Session, lead: Lead, action: OutboundAction) -> dict[str, Any]
             metadata={"template_version": ver},
         )
         if delivery.status.value == "failed":
+            _release_reserved(db, lead.id, "outreach")
             raise RuntimeError(delivery.error or "delivery_failed")
-        outreach_limit(db, lead.id, consume=True)
         try:
             transition_lead_status(
                 db, lead, LeadStatus.NURTURING, correlation_id=action.correlation_id
@@ -433,7 +458,7 @@ def _dispatch(db: Session, lead: Lead, action: OutboundAction) -> dict[str, Any]
         if existing_booking and existing_booking.status == BookingStatus.CONFIRMED.value:
             return _suppress(action, "already_booked")  # type: ignore[return-value]
 
-        rl = outreach_limit(db, lead.id, consume=False)
+        rl = _reserve(outreach_limit, db, lead.id)
         if not rl.allowed:
             return {"status": "suppressed", "reason": rl.reason}
 
@@ -467,8 +492,8 @@ def _dispatch(db: Session, lead: Lead, action: OutboundAction) -> dict[str, Any]
             metadata={"template_version": ver, "booking_reference": booking.booking_reference},
         )
         if delivery.status.value == "failed":
+            _release_reserved(db, lead.id, "outreach")
             raise RuntimeError(delivery.error or "delivery_failed")
-        outreach_limit(db, lead.id, consume=True)
         state.phase = ConversationPhase.AWAITING_BOOKING_ACCEPT.value
         state.active_booking_id = booking.id
         try:
@@ -485,12 +510,13 @@ def _dispatch(db: Session, lead: Lead, action: OutboundAction) -> dict[str, Any]
         }
 
     if at == ActionType.SLOT_OFFER.value:
-        rl = transactional_limit(db, lead.id, consume=False)
+        rl = _reserve(transactional_limit, db, lead.id)
         if not rl.allowed:
             return {"status": "suppressed", "reason": rl.reason}
         cal = get_calendar_provider()
         slots = cal.list_available(db, limit=3)
         if not slots:
+            _release_reserved(db, lead.id, "transactional")
             return {"status": "failed", "reason": "no_slots_available"}
         lines = []
         ids = []
@@ -514,8 +540,8 @@ def _dispatch(db: Session, lead: Lead, action: OutboundAction) -> dict[str, Any]
             metadata={"template_version": ver, "slot_ids": ids},
         )
         if delivery.status.value == "failed":
+            _release_reserved(db, lead.id, "transactional")
             raise RuntimeError(delivery.error or "delivery_failed")
-        transactional_limit(db, lead.id, consume=True)
         state.pending_slot_ids_json = ids
         state.phase = ConversationPhase.AWAITING_SLOT_SELECTION.value
         booking = db.get(Booking, state.active_booking_id) if state.active_booking_id else None

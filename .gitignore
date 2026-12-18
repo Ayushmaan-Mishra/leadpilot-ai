@@ -49,10 +49,11 @@ Desktop.ini
 .vscode/
 *.swp
 
-# Evaluation / local artifacts (keep datasets; ignore generated reports if desired)
-evaluation/reports/*.json
-evaluation/reports/*.html
-!evaluation/reports/.gitkeep
+# Evaluation scratch DBs (keep sanitised latest reports)
+evaluation/reports/*.sqlite
+evaluation/reports/**/*.sqlite
+evaluation/reports/**/*.sqlite-journal
+evaluation/scratch/
 
 # Docker
 *.pid

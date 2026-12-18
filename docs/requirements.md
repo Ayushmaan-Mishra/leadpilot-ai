@@ -49,7 +49,7 @@ Project: **LeadPilot AI — Agentic Lead Qualification & Automation CRM**
 
 ## Evaluation (Section 5)
 
-UI shell prepared in Phase 5 (**Evaluation has not been run**). Full harness deferred to Phase 6 to preserve free Gemini quota.
+**Done (Phase 6).** Frozen dataset `evaluation/datasets/lead_benchmark_v1.json` (40 labelled synthetic cases). Harness: `python -m evaluation.run_benchmark --both`. Reports: `evaluation/reports/latest/`. Dashboard Evaluation page reads `/api/evaluation/latest` (not hardcoded). Ground truth was not derived from Gemini.
 
 ## Phase 4 messaging & booking assumptions
 
@@ -93,9 +93,20 @@ When extraction fails, LeadPilot records `scoring_unavailable` / label `Unavaila
 - All Leads + lead detail with working mutations
 - Pipeline, Conversations, Bookings, Lead Simulator
 - Human Review, Error Queue, Workflows, Audit, Settings
-- Evaluation empty state for Phase 6 JSON
+- Evaluation empty state (replaced in Phase 6)
 - Minimal backend extensions: expanded stats, `/api/settings/public`, `/api/conversations`
 
-## Remaining (Phase 6+)
+## Phase 6 complete checklist
 
-Full evaluation harness (≥30 leads), demo video, PRD/reflection polish.
+- Frozen 40-case labelled dataset + labelling methodology
+- Repeatable harness through the real CRM workflow on isolated SQLite
+- V1 vs V2 comparison on the same frozen labels
+- Classification, extraction, routing, dedup, confidence, latency/token metrics
+- Human-readable report + failure analysis
+- Evaluation dashboard wired to saved JSON
+- Concurrent outbound rate-limit reservation + regression test
+- Harness unit tests (mocked Gemini only)
+
+## Remaining (Phase 7)
+
+Demo video, mini-PRD, reflection, submission packaging.

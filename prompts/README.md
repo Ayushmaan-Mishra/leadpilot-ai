@@ -22,7 +22,9 @@ Set `QUALIFICATION_PROMPT_VERSION=v1` or `v2` in `.env`.
 | Injection resistance | Basic untrusted-data rule | Stronger framing + ignore adversarial instructions |
 | Service fit | Generic | Clearer out-of-scope guidance |
 
-**Hypothesis:** v2 should reduce fabricated fields and injection-driven mis-scores without harming Hot recall. This is **not proven** until the evaluation phase runs both variants on the labelled dataset.
+**Hypothesis:** v2 should reduce fabricated fields and injection-driven mis-scores without harming Hot recall.
+
+**Evaluation:** both prompts are scored on frozen `evaluation/datasets/lead_benchmark_v1.json` with identical model (`gemini-3.5-flash-lite`), rubric, thresholds, and routing. See `evaluation/reports/latest/evaluation_report.md`. Do not retune v2 on that file after seeing results and present it as an unbiased comparison; further prompt edits should be v3+.
 
 ## Safety
 

@@ -254,4 +254,25 @@ export const api = {
       method: "POST",
       body: JSON.stringify(payload),
     }),
+
+  evaluationLatest: (variant?: "v1" | "v2") => {
+    const q = variant ? `?variant=${variant}` : "";
+    return request<{
+      available: boolean;
+      message?: string;
+      benchmark_version?: string;
+      generated_at?: string;
+      model?: string;
+      partial?: boolean;
+      dataset_size?: number;
+      category_counts?: Record<string, number>;
+      dataset_sha256?: string;
+      selected_variant?: string;
+      variant?: Record<string, unknown>;
+      v1?: Record<string, unknown>;
+      v2?: Record<string, unknown> | null;
+      comparison?: Record<string, unknown>;
+      failures?: unknown[];
+    }>(`/api/evaluation/latest${q}`);
+  },
 };

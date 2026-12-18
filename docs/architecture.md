@@ -1,4 +1,4 @@
-# LeadPilot AI — Architecture (Phase 5)
+# LeadPilot AI — Architecture (Phase 6)
 
 ## End-to-end LangGraph CRM workflow
 
@@ -35,6 +35,11 @@ Next.js App Router dashboard under `frontend/src/app/(dashboard)/*`.
 
 Phase 1–4 APIs (webhooks, leads, actions, bookings, reviews, errors, audit) unchanged in behaviour.
 
+| `GET /api/evaluation/latest` | Read-only sanitised benchmark JSON for the Evaluation page |
+| `GET /api/evaluation/report` | Human-readable `evaluation_report.md` |
+
+Evaluation execution lives in `evaluation/run_benchmark.py` and always rebinds a **temporary SQLite** file so the dashboard CRM is not mutated.
+
 ## Simulated vs real
 
 | Capability | Status |
@@ -51,4 +56,5 @@ Phase 1–4 APIs (webhooks, leads, actions, bookings, reviews, errors, audit) un
 | 1–3 | Scaffolding, qualification, CRM persistence |
 | 4 | Actions, booking, outbound reliability |
 | 5 | CRM dashboard UI |
-| 6 | Evaluation harness (not started) |
+| 6 | Evaluation harness, frozen benchmark, V1/V2 comparison, Evaluation UI |
+| 7 | Final docs / mini-PRD / reflection (not started) |

@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+import threading
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -11,6 +12,20 @@ from sqlalchemy.orm import Session
 from app.core.config import get_settings
 from app.models.phase4 import LeadMessageCounter
 from app.services.crm import utcnow
+
+# In-process serialisation for concurrent reservations on the same lead.
+_LOCKS_GUARD = threading.Lock()
+_LEAD_LOCKS: dict[tuple[int, str], threading.Lock] = {}
+
+
+def _reservation_lock(lead_id: int, counter_type: str) -> threading.Lock:
+    key = (lead_id, counter_type)
+    with _LOCKS_GUARD:
+        lock = _LEAD_LOCKS.get(key)
+        if lock is None:
+            lock = threading.Lock()
+            _LEAD_LOCKS[key] = lock
+        return lock
 
 
 @dataclass
@@ -20,6 +35,7 @@ class RateLimitDecision:
     count: int = 0
     limit: int = 0
     counter_type: str = ""
+    reserved: bool = False
 
 
 def _window_keys(now: datetime) -> list[str]:
@@ -66,6 +82,23 @@ def _increment(db: Session, lead_id: int, counter_type: str, now: datetime) -> i
     return row.count
 
 
+def _decrement_current_hour(db: Session, lead_id: int, counter_type: str, now: datetime) -> bool:
+    key = now.strftime("%Y%m%d%H")
+    row = db.scalar(
+        select(LeadMessageCounter).where(
+            LeadMessageCounter.lead_id == lead_id,
+            LeadMessageCounter.counter_type == counter_type,
+            LeadMessageCounter.window_key == key,
+        )
+    )
+    if row is None or row.count <= 0:
+        return False
+    row.count -= 1
+    row.updated_at = now
+    db.flush()
+    return True
+
+
 def check_and_consume(
     db: Session,
     lead_id: int,
@@ -76,31 +109,45 @@ def check_and_consume(
 ) -> RateLimitDecision:
     """Atomically check rolling 24h limit. Call inside a DB transaction.
 
+    When consume=True this *reserves* a slot before delivery. Release the
+    reservation with release_consumption() if delivery fails so failed sends
+    do not permanently consume quota.
+
     counter_type:
       - outreach: unsolicited automated outreach (max 3/24h)
       - warm_followup: unsolicited warm follow-ups (max 1/24h)
       - transactional: booking replies / confirmations (max 5/24h)
     """
-    now = utcnow()
-    keys = _window_keys(now)
-    current = _sum_counts(db, lead_id, counter_type, keys)
-    if current >= limit:
+    with _reservation_lock(lead_id, counter_type):
+        now = utcnow()
+        keys = _window_keys(now)
+        current = _sum_counts(db, lead_id, counter_type, keys)
+        if current >= limit:
+            return RateLimitDecision(
+                allowed=False,
+                reason=f"{counter_type}_limit_reached:{current}/{limit}",
+                count=current,
+                limit=limit,
+                counter_type=counter_type,
+            )
+        reserved = False
+        if consume:
+            _increment(db, lead_id, counter_type, now)
+            current += 1
+            reserved = True
         return RateLimitDecision(
-            allowed=False,
-            reason=f"{counter_type}_limit_reached:{current}/{limit}",
+            allowed=True,
             count=current,
             limit=limit,
             counter_type=counter_type,
+            reserved=reserved,
         )
-    if consume:
-        _increment(db, lead_id, counter_type, now)
-        current += 1
-    return RateLimitDecision(
-        allowed=True,
-        count=current,
-        limit=limit,
-        counter_type=counter_type,
-    )
+
+
+def release_consumption(db: Session, lead_id: int, counter_type: str) -> bool:
+    """Release a reserved slot after a failed delivery. Safe if nothing was reserved."""
+    with _reservation_lock(lead_id, counter_type):
+        return _decrement_current_hour(db, lead_id, counter_type, utcnow())
 
 
 def outreach_limit(db: Session, lead_id: int, *, consume: bool = True) -> RateLimitDecision:

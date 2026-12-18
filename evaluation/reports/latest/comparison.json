@@ -1,0 +1,103 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "dataset_sha256": "6efb77aaefafbeda4e3349dea5393b8b63f40beb72484b5a07195bdf5bad2e4f",
+  "v1_prompt_sha256": "3b5eda93c95d9314ebfacc79c2d53ed0678f6d9684fa4ea74674cf2e30d7ca45",
+  "v2_prompt_sha256": "980b7a54be6e8158a3b66e90fab640cfb704b8760a15f0c23241998b67723cda",
+  "v1_completed": 40,
+  "v2_completed": 40,
+  "v1_status": "complete",
+  "v2_status": "complete",
+  "metrics": [
+    {
+      "metric": "end_to_end_accuracy",
+      "v1": 0.6363636363636364,
+      "v2": 0.6363636363636364,
+      "v2_minus_v1": 0.0
+    },
+    {
+      "metric": "accuracy_among_classified",
+      "v1": 0.6363636363636364,
+      "v2": 0.6363636363636364,
+      "v2_minus_v1": 0.0
+    },
+    {
+      "metric": "hot_recall",
+      "v1": 0.9166666666666666,
+      "v2": 0.9166666666666666,
+      "v2_minus_v1": 0.0
+    },
+    {
+      "metric": "hot_precision",
+      "v1": 0.55,
+      "v2": 0.55,
+      "v2_minus_v1": 0.0
+    },
+    {
+      "metric": "hot_f1",
+      "v1": 0.6875,
+      "v2": 0.6875,
+      "v2_minus_v1": 0.0
+    },
+    {
+      "metric": "warm_f1",
+      "v1": 0.3333333333333333,
+      "v2": 0.25,
+      "v2_minus_v1": -0.08333333333333331
+    },
+    {
+      "metric": "cold_f1",
+      "v1": 0.875,
+      "v2": 0.8888888888888888,
+      "v2_minus_v1": 0.01388888888888884
+    },
+    {
+      "metric": "macro_f1",
+      "v1": 0.6319444444444444,
+      "v2": 0.6087962962962963,
+      "v2_minus_v1": -0.02314814814814814
+    },
+    {
+      "metric": "weighted_f1",
+      "v1": 0.5934343434343434,
+      "v2": 0.563973063973064,
+      "v2_minus_v1": -0.02946127946127941
+    },
+    {
+      "metric": "extraction_known",
+      "v1": 0.8427672955974843,
+      "v2": 0.8490566037735849,
+      "v2_minus_v1": 0.0062893081761006275
+    },
+    {
+      "metric": "routing_rate",
+      "v1": 0.75,
+      "v2": 0.65,
+      "v2_minus_v1": -0.09999999999999998
+    },
+    {
+      "metric": "dedup_rate",
+      "v1": 0.75,
+      "v2": 1.0,
+      "v2_minus_v1": 0.25
+    },
+    {
+      "metric": "mean_e2e_ms",
+      "v1": 1949.1299999999999,
+      "v2": 2104.4125,
+      "v2_minus_v1": 155.28250000000003
+    },
+    {
+      "metric": "total_tokens",
+      "v1": 35854,
+      "v2": 49497,
+      "v2_minus_v1": 13643
+    },
+    {
+      "metric": "total_gemini_calls",
+      "v1": 39,
+      "v2": 39,
+      "v2_minus_v1": 0
+    }
+  ],
+  "note": "V1 and V2 used the same frozen dataset, model, rubric, thresholds, and routing rules. This comparison is unbiased only if V2 was not tuned on these labels after seeing results."
+}
