@@ -52,7 +52,9 @@ Free tier services **sleep after ~15 minutes idle**; first request after sleep m
 
 ## Vercel (frontend)
 
-1. Import the GitHub repo; set **Root Directory** to `frontend`.
+1. Import the repo with root **frontend** (fastest: open  
+   `https://vercel.com/new/import?s=https://github.com/Ayushmaan-Mishra/leadpilot-ai/tree/main/frontend`  
+   while signed in to Vercel). Confirm **Root Directory** shows `frontend` and preset **Next.js**.
 2. Environment variables (Production):
 
 | Variable | Value |

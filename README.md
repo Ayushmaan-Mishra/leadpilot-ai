@@ -119,8 +119,8 @@ Optional **Vercel Hobby** frontend + **Render Free** API. The dashboard calls `/
 
 | Environment | URL |
 |---|---|
-| **Live dashboard** | _Set after deploy — see [docs/deployment.md](docs/deployment.md)_ |
-| **Live API health** | _Set after deploy_ |
+| **Live dashboard** | _Vercel pending GitHub app on team `archer` — see [docs/deployment.md](docs/deployment.md)_ |
+| **Live API health** | https://leadpilot-api-ej3k.onrender.com/health |
 
 **Database on free Render:** default blueprint SQLite lives under `/tmp` and is **ephemeral** (CRM data can reset on restart or redeploy). Frozen evaluation reports are baked into the Docker image. For durable CRM data at ₹0, use [Neon](https://neon.tech) Postgres and set `DATABASE_URL` on Render (`postgresql+psycopg://…`). Full steps, env vars, and limits: [docs/deployment.md](docs/deployment.md).
 

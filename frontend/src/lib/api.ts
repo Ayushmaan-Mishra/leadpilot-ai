@@ -16,6 +16,7 @@ function resolveApiBase(): string {
   const configured = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
   if (configured) return configured.replace(/\/$/, "");
   if (process.env.NEXT_PUBLIC_USE_API_PROXY === "true") return "/api/backend";
+  if (process.env.VERCEL) return "/api/backend";
   return "http://127.0.0.1:8000";
 }
 
