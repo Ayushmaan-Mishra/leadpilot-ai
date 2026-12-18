@@ -42,13 +42,13 @@ This is a functional technical take-home and a local demonstration. Messaging, I
 
 ```mermaid
 flowchart LR
-  sim["Instagram and website simulator"] --> api["FastAPI"]
-  api --> graph["LangGraph"]
-  graph --> gemini["Gemini qualification"]
-  graph --> db["SQLite CRM"]
-  graph --> policy["Scoring and action policy"]
-  policy --> out["Simulated messaging and calendar"]
-  db --> dash["Next.js dashboard"]
+  sim[Instagram and website simulator] --> api[FastAPI]
+  api --> graph[LangGraph]
+  graph --> gemini[Gemini qualification]
+  graph --> db[SQLite CRM]
+  graph --> policy[Scoring and action policy]
+  policy --> out[Simulated messaging and calendar]
+  db --> dash[Next.js dashboard]
 ```
 
 Detail, booking sequence, and error handover: [docs/architecture.md](docs/architecture.md).

@@ -1,6 +1,6 @@
 # Submission checklist
 
-Mapped from the Prewise assignment to this repository. Status is what is actually true before publishing or recording.
+Mapped from the Prewise assignment to this repository. Status is what is actually true after the public repository was checked without a signed-in session.
 
 | Deliverable | Path | Status |
 |---|---|---|
@@ -18,8 +18,8 @@ Mapped from the Prewise assignment to this repository. Status is what is actuall
 | Reflection | `docs/reflection.md` | Completed |
 | AI assistance disclosure | `docs/ai_assistance.md` and README | Completed |
 | Post-benchmark checks | `evaluation/reports/post_benchmark/` | Completed |
-| Public GitHub repository | Not pushed | Pending |
-| 3–5 minute demo video | Script only: `docs/demo_script.md` | Pending |
+| Public GitHub repository | https://github.com/mishrayush0410/leadpilot-ai | Completed |
+| 3–5 minute demo video | Script only: `docs/demo_script.md`. Not recorded. | Pending |
 | Submission form | Not submitted | Pending |
 
 Do not publish `docs/AI_Engineer_Assignment_Lead_Automation_Candidate.docx`. It is gitignored.

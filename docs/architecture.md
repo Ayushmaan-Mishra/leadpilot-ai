@@ -6,14 +6,14 @@ Local demonstration. Instagram, email, WhatsApp, and calendar delivery are simul
 
 ```mermaid
 flowchart LR
-  sim["Instagram and website simulator"] --> api["FastAPI"]
-  api --> graph["LangGraph CRM workflow"]
-  graph --> gemini["Gemini qualification"]
-  graph --> db["SQLite CRM"]
-  graph --> policy["Scoring and action policy"]
-  policy --> out["Outbound action outbox"]
-  out --> msg["Simulated messaging and calendar"]
-  db --> dash["Next.js dashboard"]
+  sim[Instagram and website simulator] --> api[FastAPI]
+  api --> graph[LangGraph CRM workflow]
+  graph --> gemini[Gemini qualification]
+  graph --> db[SQLite CRM]
+  graph --> policy[Scoring and action policy]
+  policy --> out[Outbound action outbox]
+  out --> msg[Simulated messaging and calendar]
+  db --> dash[Next.js dashboard]
   api --> dash
 ```
 
@@ -21,17 +21,17 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-  capture["Capture"] --> norm["Normalise"]
-  norm --> idem["Idempotency"]
-  idem --> ident["Identity resolution"]
-  ident --> guard["Guardrails"]
-  guard --> qual["Qualification"]
-  qual --> valid["Schema validation"]
-  valid --> crm["CRM persistence"]
-  crm --> score["Deterministic scoring"]
-  score --> route["Routing and action eligibility"]
-  route --> action["Action execution"]
-  action --> audit["Audit"]
+  capture[Capture] --> norm[Normalise]
+  norm --> idem[Idempotency]
+  idem --> ident[Identity resolution]
+  ident --> guard[Guardrails]
+  guard --> qual[Qualification]
+  qual --> valid[Schema validation]
+  valid --> crm[CRM persistence]
+  crm --> score[Deterministic scoring]
+  score --> route[Routing and action eligibility]
+  route --> action[Action execution]
+  action --> audit[Audit]
 ```
 
 Opt-out and sensitive complaints skip qualification and go to scoring with no extraction.
@@ -58,13 +58,13 @@ sequenceDiagram
 
 ```mermaid
 flowchart TD
-  fail["Gemini, schema, or delivery failure"] --> queue["Error queue"]
-  queue --> retry["Bounded retry"]
-  retry --> ok["Complete"]
-  retry --> review["Human review"]
-  injection["Injection or complaint"] --> review
-  opted["Opt-out"] --> suppress["Suppress communication"]
-  review --> owner["Owner accepts and records feedback"]
+  fail[Gemini, schema, or delivery failure] --> queue[Error queue]
+  queue --> retry[Bounded retry]
+  retry --> ok[Complete]
+  retry --> review[Human review]
+  injection[Injection or complaint] --> review
+  opted[Opt-out] --> suppress[Suppress communication]
+  review --> owner[Owner accepts and records feedback]
 ```
 
 ## Responsibilities
