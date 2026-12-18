@@ -16,6 +16,12 @@ This is a functional technical take-home and a local demonstration. Messaging, I
 
 ![Human review](docs/screenshots/human-review.png)
 
+## Demo video
+
+**Recorded walkthrough (about 4 minutes):** [Prewise demo on Google Drive](https://drive.google.com/file/d/1kP2bGduFcTVSJSCiUMAX14IdGmF7gT4Y/view?usp=sharing)
+
+The video shows one Hot, one Warm, and one Cold lead end to end, an adversarial injection case, idempotent replay, and the frozen Phase 6 evaluation baseline. Instagram delivery, outbound messaging, and calendar booking in the recording are **simulated**; Gemini qualification and LangGraph orchestration are real. Narration outline: [docs/demo_script.md](docs/demo_script.md).
+
 ## Features
 
 - Website form and simulated Instagram DM capture
@@ -177,6 +183,7 @@ Integration tests call Gemini and use the key in `.env`.
 
 ## Documents
 
+- [Demo video](https://drive.google.com/file/d/1kP2bGduFcTVSJSCiUMAX14IdGmF7gT4Y/view?usp=sharing) (Google Drive)
 - [Mini PRD](docs/mini_prd.md)
 - [Reflection](docs/reflection.md)
 - [Scoring rubric](docs/scoring_rubric.md)

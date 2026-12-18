@@ -19,7 +19,7 @@ Mapped from the Prewise assignment to this repository. Status is what is actuall
 | AI assistance disclosure | `docs/ai_assistance.md` and README | Completed |
 | Post-benchmark checks | `evaluation/reports/post_benchmark/` | Completed |
 | Public GitHub repository | https://github.com/Ayushmaan-Mishra/leadpilot-ai | Completed |
-| 3–5 minute demo video | Script only: `docs/demo_script.md`. Not recorded. | Pending |
-| Submission form | Not submitted | Pending |
+| 3–5 minute demo video | [Google Drive recording](https://drive.google.com/file/d/1kP2bGduFcTVSJSCiUMAX14IdGmF7gT4Y/view?usp=sharing), outline `docs/demo_script.md` | Completed |
+| Submission form | Candidate submits manually | Pending |
 
 Do not publish `docs/AI_Engineer_Assignment_Lead_Automation_Candidate.docx`. It is gitignored.

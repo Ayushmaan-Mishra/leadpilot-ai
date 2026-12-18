@@ -1,6 +1,8 @@
 # Demo script (about 4 minutes)
 
-Record after this script is approved. Do not claim perfect accuracy. Say that messaging and calendar are simulated.
+**Recorded video:** [https://drive.google.com/file/d/1kP2bGduFcTVSJSCiUMAX14IdGmF7gT4Y/view?usp=sharing](https://drive.google.com/file/d/1kP2bGduFcTVSJSCiUMAX14IdGmF7gT4Y/view?usp=sharing) (Anyone with the link can view.)
+
+This script matches the submitted recording. Do not claim perfect accuracy. Say that messaging and calendar are simulated.
 
 ## Before recording
 

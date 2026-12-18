@@ -113,4 +113,4 @@ Opt-out routing is `suppress_opted_out`. Injection keeps the commercial label an
 
 Documents: `docs/mini_prd.md`, `docs/reflection.md`, `docs/architecture.md`, `docs/scoring_rubric.md`, `docs/demo_script.md`, `docs/interview_notes.md`, `docs/submission_checklist.md`, `docs/ai_assistance.md`.
 
-Still pending after this phase: publishing the GitHub repository, recording the demo, and submitting the form.
+Still pending after this phase: submitting the Prewise form (repository published, demo video linked in README).
