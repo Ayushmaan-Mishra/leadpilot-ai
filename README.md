@@ -113,6 +113,19 @@ docker compose up --build
 
 The backend image includes `prompts/` and the saved evaluation report. The frontend build argument is `NEXT_PUBLIC_API_BASE_URL=http://localhost:8000`. The browser calls the API on the host, not through the Docker network name.
 
+## Public deployment (₹0)
+
+Optional **Vercel Hobby** frontend + **Render Free** API. The dashboard calls `/api/backend/*` on Vercel; Vercel proxies to Render with a server-side API key so the Gemini key never ships to the browser.
+
+| Environment | URL |
+|---|---|
+| **Live dashboard** | _Set after deploy — see [docs/deployment.md](docs/deployment.md)_ |
+| **Live API health** | _Set after deploy_ |
+
+**Database on free Render:** default blueprint SQLite lives under `/tmp` and is **ephemeral** (CRM data can reset on restart or redeploy). Frozen evaluation reports are baked into the Docker image. For durable CRM data at ₹0, use [Neon](https://neon.tech) Postgres and set `DATABASE_URL` on Render (`postgresql+psycopg://…`). Full steps, env vars, and limits: [docs/deployment.md](docs/deployment.md).
+
+**Cost:** Vercel Hobby + Render Free + Gemini free tier + optional Neon free tier = **₹0** if you do not enable billing on any service.
+
 ## How to demonstrate
 
 Open **Lead Simulator**. Presets cover Hot, Warm, Cold, injection, opt-out, and a duplicate replay.
@@ -184,6 +197,7 @@ Integration tests call Gemini and use the key in `.env`.
 ## Documents
 
 - [Demo video](https://drive.google.com/file/d/1kP2bGduFcTVSJSCiUMAX14IdGmF7gT4Y/view?usp=sharing) (Google Drive)
+- [Deployment](docs/deployment.md)
 - [Mini PRD](docs/mini_prd.md)
 - [Reflection](docs/reflection.md)
 - [Scoring rubric](docs/scoring_rubric.md)

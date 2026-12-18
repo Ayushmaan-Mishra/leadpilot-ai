@@ -12,7 +12,14 @@ import type {
   ReviewItem,
 } from "./types";
 
-const DEFAULT_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://127.0.0.1:8000";
+function resolveApiBase(): string {
+  const configured = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
+  if (configured) return configured.replace(/\/$/, "");
+  if (process.env.NEXT_PUBLIC_USE_API_PROXY === "true") return "/api/backend";
+  return "http://127.0.0.1:8000";
+}
+
+const DEFAULT_BASE = resolveApiBase();
 
 export class ApiError extends Error {
   status: number;

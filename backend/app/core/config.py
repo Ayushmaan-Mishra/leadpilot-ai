@@ -52,6 +52,22 @@ class Settings(BaseSettings):
     slot_hold_minutes: int = 30
     calendar_days_ahead: int = 10
 
+    # Public hosting (Vercel + Render). Leave deployment_api_key empty for local dev.
+    deployment_api_key: str = ""
+    cors_origins: str = ""
+    deployment_hide_openapi: bool = False
+    deployment_write_rate_limit_per_minute: int = 30
+
+    def cors_origin_list(self) -> list[str]:
+        defaults = [
+            "http://localhost:3000",
+            "http://127.0.0.1:3000",
+        ]
+        if not self.cors_origins.strip():
+            return defaults
+        extra = [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+        return list(dict.fromkeys(defaults + extra))
+
     def resolved_database_url(self) -> str:
         """Resolve relative SQLite paths against the project root."""
         url = self.database_url

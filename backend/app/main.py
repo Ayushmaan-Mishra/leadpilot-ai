@@ -7,6 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.actions_api import router as actions_router
+from app.core.deployment_security import DeploymentSecurityMiddleware
 from app.api.crm import router as crm_router
 from app.api.evaluation import router as evaluation_router
 from app.api.health import router as health_router
@@ -40,14 +41,12 @@ def create_app() -> FastAPI:
     )
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=[
-            "http://localhost:3000",
-            "http://127.0.0.1:3000",
-        ],
+        allow_origins=settings.cors_origin_list(),
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
     )
+    app.add_middleware(DeploymentSecurityMiddleware)
     app.include_router(health_router)
     app.include_router(webhooks_router)
     app.include_router(qualify_router)

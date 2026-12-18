@@ -1,0 +1,30 @@
+# Render Blueprint — free web service (Hobby). No paid disks or add-ons.
+# Connect this repo in the Render dashboard and apply the blueprint.
+services:
+  - type: web
+    name: leadpilot-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHONPATH
+        value: /srv/backend
+      - key: DEMO_MODE
+        value: "true"
+      - key: QUALIFICATION_PROMPT_VERSION
+        value: v1
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: DATABASE_URL
+        value: sqlite:////tmp/leadpilot.db
+      - key: DEPLOYMENT_HIDE_OPENAPI
+        value: "true"
+      - key: DEPLOYMENT_API_KEY
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
