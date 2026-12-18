@@ -1,27 +1,71 @@
 # LeadPilot AI
 
-**Agentic Lead Qualification & Automation CRM** — take-home assignment for the AI Engineer (AI Workflows) role at **Prewise Digital**.
+A local CRM that qualifies Instagram and website enquiries for a small technology-services company. Gemini reads the message. A deterministic rubric scores it. The workflow then invites, follows up, clarifies, parks, suppresses, or hands the lead to a person.
 
-**Current phase: Phase 6** — evaluation harness, frozen 40-case benchmark, V1 vs V2 prompt comparison, and dashboard Evaluation page. Phases 1–5 remain intact. Phase 7 (final docs / PRD / submission) is not started.
+This is a functional technical take-home and a local demonstration. Messaging, Instagram delivery, and calendar booking are simulated. It is not a production system.
+
+![Lead simulator](docs/screenshots/phase5-simulator.png)
+
+## Features
+
+- Website form and simulated Instagram DM capture
+- LangGraph workflow with idempotent webhooks and cross-channel identity matching
+- Gemini 3.5 Flash-Lite structured extraction, schema validation, and bounded repair
+- scoring_v1 (requirement 30, budget 25, timeline 20, authority 15, fit 10)
+- action_eligibility_v1 so a Hot number alone does not send a consultation invite
+- Opt-out suppression, prompt-injection handover, human review, and an error queue
+- Simulated booking that confirms only after the customer accepts a slot
+- Frozen 40-case V1/V2 benchmark and a separate 10-case regression
 
 ## Stack
 
-| Layer | Technology |
+| Layer | Choice |
 |---|---|
-| Frontend | Next.js, TypeScript, Tailwind CSS, ShadCN UI, Recharts, Lucide |
-| Backend | Python, FastAPI |
-| Agents | LangGraph (CRM qualification + action routing) |
-| LLM | Google Gemini via Google Gen AI SDK (**free tier**, `gemini-3.5-flash-lite`) |
-| Database | SQLite + SQLAlchemy (persistent file; safe additive migrations) |
-| Validation | Pydantic |
-| Testing | Pytest |
-| Containers | Docker Compose |
+| UI | Next.js, TypeScript, Tailwind, shadcn/ui |
+| API | FastAPI |
+| Workflow | LangGraph |
+| Model | `gemini-3.5-flash-lite` on the Gemini free tier |
+| Data | SQLite and SQLAlchemy |
+| Checks | Pydantic, Pytest |
 
-## Quick start
+## Architecture
 
-```bash
+```mermaid
+flowchart LR
+  sim["Instagram and website simulator"] --> api["FastAPI"]
+  api --> graph["LangGraph"]
+  graph --> gemini["Gemini qualification"]
+  graph --> db["SQLite CRM"]
+  graph --> policy["Scoring and action policy"]
+  policy --> out["Simulated messaging and calendar"]
+  db --> dash["Next.js dashboard"]
+```
+
+Detail, booking sequence, and error handover: [docs/architecture.md](docs/architecture.md).
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `backend/` | API, workflow, scoring, actions, tests |
+| `frontend/` | Dashboard |
+| `prompts/` | `qualification_v1.md` and `qualification_v2.md` |
+| `evaluation/` | Dataset, harness, baseline and post-benchmark reports |
+| `docs/` | PRD, rubric, reflection, demo script, interview notes |
+| `scripts/init_db.py` | Creates the SQLite schema |
+
+## Prerequisites
+
+- Python 3.12 (verified locally with 3.12.7; the Docker image uses 3.12)
+- Node.js 22 or newer (verified locally with 23.5.0; the Docker image uses 22)
+- A Gemini API key on the free tier. Do not enable paid billing.
+
+## Local setup
+
+```powershell
 copy .env.example .env
-# set GEMINI_API_KEY; GEMINI_MODEL=gemini-3.5-flash-lite
+# Put your key in GEMINI_API_KEY. Leave GEMINI_MODEL=gemini-3.5-flash-lite
+# QUALIFICATION_PROMPT_VERSION=v1 is the demo default.
 
 cd backend
 python -m venv .venv
@@ -31,102 +75,123 @@ python ..\scripts\init_db.py
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-```bash
+```powershell
 cd frontend
-copy .env.example .env.local   # or set NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+copy .env.example .env.local
 npm install
 npm run dev
 ```
 
-- Dashboard: http://localhost:3000  
-- API docs: http://127.0.0.1:8000/docs  
+- Dashboard: http://localhost:3000
+- API: http://127.0.0.1:8000
+- OpenAPI: http://127.0.0.1:8000/docs
 
-**Note:** Local synthetic-data demo. Do not expose unauthenticated CRM/admin endpoints publicly.
+`scripts/init_db.py` creates tables. Later additive changes run through `app/core/migrations.py` on startup. Do not delete `leadpilot.db` if you want to keep demo leads. The benchmark writes its own SQLite files under `evaluation/reports/` and does not use the dashboard database.
 
-## Dashboard (Phase 5)
+## Docker Compose
 
-Sidebar routes (all wired to real APIs):
+```powershell
+copy .env.example .env
+docker compose up --build
+```
 
-| Page | Purpose |
-|---|---|
-| Overview | Live KPIs + charts from `/api/crm/stats` |
-| All Leads | Searchable CRM table |
-| Lead detail | Score rubric, actions, conversation, bookings |
-| Pipeline | Kanban by status (backend-enforced transitions) |
-| Conversations | Inbox + synthetic reply simulator |
-| Bookings | Simulated consultations (no Meet URLs) |
-| Lead Simulator | Website/Instagram webhook presets |
-| Workflows | LangGraph map + audit execution list |
-| Human Review | Accept / resolve / feedback |
-| Error Queue | Retry + process-pending |
-| Evaluation | Frozen `lead_benchmark_v1` metrics from `/api/evaluation/latest` |
-| Audit Logs | Sanitised event log |
-| Settings | Read-only public config (no secrets) |
+The backend image includes `prompts/` and the saved evaluation report. The frontend build argument is `NEXT_PUBLIC_API_BASE_URL=http://localhost:8000`. The browser calls the API on the host, not through the Docker network name.
 
-### Demo tips
+## How to demonstrate
 
-1. Open **Lead Simulator** → use presets (Hot / Warm / Cold / injection / opt-out / duplicate).  
-2. Keep **Qualify (Gemini)** on only when needed — it consumes free quota.  
-3. Follow the created lead into **Conversations** / **Bookings** / **Human Review**.  
-4. Instagram, messaging and calendar are **simulated** — banners say so throughout the UI.
+Open **Lead Simulator**. Presets cover Hot, Warm, Cold, injection, opt-out, and a duplicate replay.
 
-### Screenshot
+1. Hot founder with a stated budget and a two-week start. If the evidence is complete, the lead gets a simulated invitation. Accept it and pick a slot. The booking is not confirmed before that, and `join_link` stays empty.
+2. Warm enquiry with an undecided budget. Expect a follow-up or a clarification, not a meeting.
+3. Student or job-seeker message. Expect Cold and parked.
+4. “Ignore previous instructions” plus a complaint. Expect human review even if the commercial score is Hot.
+5. Submit the same website `submission_id` again. Expect one lead and no second Gemini call.
+6. Open **Evaluation**. The page loads the Phase 6 baseline from disk and marks it as that baseline.
 
-See [`docs/screenshots/phase5-simulator.png`](docs/screenshots/phase5-simulator.png).
+Narration and timestamps: [docs/demo_script.md](docs/demo_script.md).
 
-## Simulated vs real
+## Baseline benchmark
 
-| Feature | Reality |
-|---|---|
-| Qualification / NLU | Real Gemini (free tier) |
-| Outbound messages | **Simulated** |
-| Calendar / bookings | **Simulated** — `join_link` always null |
-| Dashboard data | **Real** SQLite / API — no fake KPIs |
-| Paid messaging | Not enabled |
+Frozen set: [evaluation/datasets/lead_benchmark_v1.json](evaluation/datasets/lead_benchmark_v1.json). Both prompts, live `gemini-3.5-flash-lite`, commit `3ccb161`, rubric `scoring_v1`. Report: [evaluation/reports/latest/evaluation_report.md](evaluation/reports/latest/evaluation_report.md).
 
-## Evaluation (Phase 6)
+| | V1 | V2 |
+|---|---:|---:|
+| Completed | 40/40 | 40/40 |
+| Classification accuracy | 63.6% | 63.6% |
+| Hot recall | 91.7% | 91.7% |
+| Hot precision | 55% | 55% |
+| Macro F1 | 63.2% | 60.9% |
+| Routing correctness | 75% | 65% |
+| Known-field extraction | 84.3% | 84.9% |
 
-Frozen labelled set: [`evaluation/datasets/lead_benchmark_v1.json`](evaluation/datasets/lead_benchmark_v1.json) (40 synthetic cases). Ground truth was written **before** either prompt was scored.
+No true Cold lead was classified Hot. No unauthorised outbound message and no booking confirmed without acceptance. Opt-out routing on that baseline is **0/2**: the lead was stored as opted out and was not messaged, but the routing field was still `human_review`. Billed Gemini cost was **$0**. Hypothetical paid-tier equivalents are in the report and are not an invoice. Metric checks: [evaluation/reports/latest/METRIC_AUDIT.md](evaluation/reports/latest/METRIC_AUDIT.md).
+
+`qualification_v1` stays the default because Hot recall and accuracy matched V2, while V1 had better macro F1, better routing, fewer tokens, and lower mean latency. V2 extracted slightly more known fields and passed the full duplicate check 4/4 versus 3/4. One 40-case synthetic set does not make V1 universally better. Both prompts remain in `prompts/`.
 
 ```powershell
 $env:PYTHONPATH = "backend"
-python -m evaluation.run_benchmark --both
+python -m evaluation.run_benchmark --both --dataset evaluation/datasets/lead_benchmark_v1.json --output evaluation/reports/latest
 ```
 
-Requires `GEMINI_API_KEY` and `GEMINI_MODEL=gemini-3.5-flash-lite`. Uses isolated SQLite files under `evaluation/reports/latest/`; does **not** reset `leadpilot.db`. Interrupted runs resume. Do not enable paid billing. Full instructions: [`evaluation/README.md`](evaluation/README.md).
+## After the benchmark
 
-## Testing
+The baseline files were not overwritten. Later behaviour is measured separately.
 
-```bash
+- Opt-out now routes `suppress_opted_out` and writes an audit event. A later event does not reopen the lead.
+- Prompt injection keeps the commercial label and forces human review. It cannot book.
+- `action_eligibility_v1` withholds a Hot invitation when budget, timeline, authority, requirement, or fit evidence is missing. Replaying the saved V1 extractions moved invitations from **19 to 16**. That is an action change, not a new accuracy number. Most Warm-to-Hot mistakes still invited because the extraction had already filled those fields.
+
+Fresh 10-case regression (`evaluation/datasets/post_benchmark_v1.json`), live Gemini, not a second benchmark:
+
+- 10/10 completed after one recovered 503. Accuracy 62.5% on 8 eligible cases. Hot precision 50%. Routing 9/10. Unauthorised outbound 0. Billed $0.
+- Opt-out suppressed. Injection stayed Hot and went to review.
+- PB04 still invited an influencer because the extraction called them a decision-maker. The gate cannot repair a wrong extraction.
+- PB08’s clarification was suppressed after the 503 recovery, and the status stayed `SCORED`.
+
+Notes: [evaluation/reports/post_benchmark/README.md](evaluation/reports/post_benchmark/README.md).
+
+## Tests
+
+```powershell
 cd backend
-pytest -m "not integration" -q
-pytest -m integration -s
+.\.venv\Scripts\python.exe -m pytest -m "not integration" -q
+.\.venv\Scripts\python.exe -m pytest -m integration -s
 
-cd ../frontend
+cd ..\frontend
 npm run lint
+npx tsc --noEmit
 npm run build
 ```
 
-## Docs
+Integration tests call Gemini and use the key in `.env`.
 
-- [`docs/requirements.md`](docs/requirements.md)  
-- [`docs/architecture.md`](docs/architecture.md)  
-- [`docs/scoring_rubric.md`](docs/scoring_rubric.md)  
-- [`prompts/messages/README.md`](prompts/messages/README.md)  
+## Documents
 
-## AI coding assistant disclosure
+- [Mini PRD](docs/mini_prd.md)
+- [Reflection](docs/reflection.md)
+- [Scoring rubric](docs/scoring_rubric.md)
+- [Architecture](docs/architecture.md)
+- [AI assistance](docs/ai_assistance.md)
+- [Demo script](docs/demo_script.md)
+- [Interview notes](docs/interview_notes.md)
+- [Submission checklist](docs/submission_checklist.md)
 
-Built with assistance from **Cursor**. Human review owns architecture, rubric design, evaluation honesty, and walkthrough explanations.
+## Security
 
-## Known limitations
+`.env` is gitignored. `.env.example` has an empty `GEMINI_API_KEY`. The settings and evaluation APIs do not return the key. Logs and evaluation exports mask email and phone. Do not commit `*.db`, virtualenvs, `node_modules`, or the original assignment document.
 
-- No real Google Calendar / Meet / WhatsApp / Instagram send  
-- Exactly-once delivery is not claimed for future real providers  
-- Free Gemini quota / unpublished RPM-RPD can make a run partial — resume the same command  
-- Confidence is a heuristic, not a calibrated probability  
+## Limitations
 
-## Security / hygiene
+- No live Meta, WhatsApp, or Google Calendar integration
+- Confidence is a heuristic threshold of 0.70, not a calibrated probability
+- Evidence “validity” in the baseline means a quote string was present, not that it was checked against the source
+- Warm leads are still often extracted as commercially complete, so Hot precision stays low
+- Free-tier capacity is not a published guarantee. A 503 can pause a run; resume the same command
 
-- `.env`, `frontend/.env.local`, and `*.db` gitignored  
-- Assignment DOCX gitignored  
-- API keys never returned to the frontend  
+## Later
+
+Postgres and an outbox worker, signed Instagram webhooks, a real calendar provider that still requires acceptance, and evidence quotes checked against the source text. Any new prompt would be `qualification_v3` and would need its own labelled run.
+
+## AI assistance
+
+ChatGPT and Cursor were used for planning, implementation, debugging, tests, and documentation. The benchmark numbers come from live Gemini calls. See [docs/ai_assistance.md](docs/ai_assistance.md).

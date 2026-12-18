@@ -107,6 +107,10 @@ When extraction fails, LeadPilot records `scoring_unavailable` / label `Unavaila
 - Concurrent outbound rate-limit reservation + regression test
 - Harness unit tests (mocked Gemini only)
 
-## Remaining (Phase 7)
+## Phase 7
 
-Demo video, mini-PRD, reflection, submission packaging.
+Opt-out routing is `suppress_opted_out`. Injection keeps the commercial label and routes to a person. `action_eligibility_v1` can withhold a Hot invitation. The Phase 6 JSON in `evaluation/reports/latest/` is unchanged. New measurements are in `evaluation/reports/post_benchmark/`.
+
+Documents: `docs/mini_prd.md`, `docs/reflection.md`, `docs/architecture.md`, `docs/scoring_rubric.md`, `docs/demo_script.md`, `docs/interview_notes.md`, `docs/submission_checklist.md`, `docs/ai_assistance.md`.
+
+Still pending after this phase: publishing the GitHub repository, recording the demo, and submitting the form.

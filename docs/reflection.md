@@ -1,0 +1,9 @@
+# Reflection
+
+I separated understanding from action because a single model call would both interpret the enquiry and decide to message or book. That mixes a fluent guess with a business commitment. LangGraph keeps the steps visible: capture, identity, guardrails, Gemini extraction, then deterministic scoring and a simulated action. SQLite was enough for a local demo and made idempotency and rate limits real rows instead of process memory.
+
+The benchmark was the useful part. Hot recall was 91.7% for both prompts, and so was accuracy at 63.6%. Hot precision stayed at 55% because Warm enquiries were often extracted as if budget and authority were settled. V2 did not fix that. It spent more tokens, lowered confidence, and routed worse. I kept V1 as the default for that reason, and I kept V2 in the repo so the comparison can be reproduced. I do not treat one 40-case synthetic set as proof that V1 is generally better.
+
+After the run I fixed three things the baseline had already exposed. Opt-out was stored correctly but the routing field still said human review when Gemini was skipped; it now records `suppress_opted_out`. Injection no longer downgrades a commercial Hot label just to express “do not book”; booking is blocked and a person reviews it. A Hot score no longer sends an invitation unless budget, timeline, authority, requirement, and fit are all present. Replaying the saved V1 extractions only withheld 3 of 19 invitations, because many mistakes were already inside the extraction. I did not rewrite the frozen scores to look better.
+
+With more time I would check evidence quotes against the source text and add a held-out set larger than the 10 fresh cases. Synthetic messages and simulated Instagram, email, and calendar are not production traffic. ChatGPT and Cursor assisted planning, implementation, debugging, tests, and these documents. I need to be able to explain the workflow, the rubric, and the benchmark myself.
