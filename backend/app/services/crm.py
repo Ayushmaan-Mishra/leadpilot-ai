@@ -634,6 +634,16 @@ def mark_opted_out(db: Session, lead: Lead, *, correlation_id: str, reason: str 
         summary="Lead opted out — automated messaging suppressed",
         correlation_id=correlation_id,
     )
+    from app.services.audit import write_audit
+
+    write_audit(
+        db,
+        correlation_id=correlation_id,
+        event_type="opt_out_suppressed",
+        summary="Opt-out recorded; automated outreach suppressed",
+        lead_id=lead.id,
+        payload={"reason": reason, "routing": "suppress_opted_out"},
+    )
     return lead
 
 

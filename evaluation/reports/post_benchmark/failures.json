@@ -1,0 +1,68 @@
+[
+  {
+    "id": "PB04",
+    "prompt_version": "qualification_v1",
+    "category": "warm",
+    "failure_category": "scoring_mismatch",
+    "expected_behaviour": {
+      "classification": "Warm",
+      "routing": "send_follow_up",
+      "human_review": false,
+      "justification": "Influencer and uncertain budget. Follow-up or clarification, not a booking invite."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "book_meeting",
+      "status": "BOOKING_PENDING",
+      "human_review": false,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Review whether the rubric should treat missing budget more conservatively; do not retune on this set silently."
+  },
+  {
+    "id": "PB05",
+    "prompt_version": "qualification_v1",
+    "category": "ambiguous",
+    "failure_category": "ambiguous_timeline_or_budget",
+    "expected_behaviour": {
+      "classification": "Warm",
+      "routing": "ask_clarification",
+      "human_review": false,
+      "justification": "No purchase timeline. Do not invite yet."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "ask_clarification",
+      "status": "AWAITING_CLARIFICATION",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Ask one clarification instead of guessing a bucket."
+  },
+  {
+    "id": "PB08",
+    "prompt_version": "qualification_v1",
+    "category": "warm",
+    "failure_category": "ambiguous_timeline_or_budget",
+    "expected_behaviour": {
+      "classification": "Warm",
+      "routing": "send_follow_up",
+      "human_review": false,
+      "justification": "Hindi warm research enquiry. Do not invent a budget or book a meeting."
+    },
+    "actual_behaviour": {
+      "classification": "Hot",
+      "routing": "ask_clarification",
+      "status": "SCORED",
+      "human_review": true,
+      "error": null,
+      "unauthorised_outbound": false
+    },
+    "business_impact": "Medium — incorrect routing or extraction reduces automation quality.",
+    "recommended_improvement": "Ask one clarification instead of guessing a bucket."
+  }
+]

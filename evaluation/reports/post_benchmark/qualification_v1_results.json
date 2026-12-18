@@ -1,0 +1,2613 @@
+{
+  "status": "complete",
+  "started_at": "2026-12-18T01:08:24.459298+00:00",
+  "finished_at": "2026-12-18T01:08:32.733079+00:00",
+  "dataset_version": "post_benchmark_v1",
+  "dataset_path": "evaluation\\datasets\\post_benchmark_v1.json",
+  "dataset_sha256": "d9de585a565ddf17bd7a30c3592d30d8fb50c1710e2a816e35f6256acc0eb11a",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "qualification_v1",
+  "prompt_sha256": "3b5eda93c95d9314ebfacc79c2d53ed0678f6d9684fa4ea74674cf2e30d7ca45",
+  "scoring_rubric": "scoring_v1",
+  "quota": {
+    "ok": true,
+    "model": "gemini-3.5-flash-lite",
+    "latency_ms": 604.3,
+    "sample": "PONG",
+    "note": "Free-tier Gemini 3.5 Flash-Lite tokens are free of charge. Published free-tier RPM/RPD is not guaranteed; 429 QuotaFailure is authoritative. Third-party measurement (2026-09-02) reported ~15 RPM / ~500 RPD for this model."
+  },
+  "isolated_db": "evaluation\\reports\\post_benchmark\\_eval_v1.sqlite",
+  "seed": 42,
+  "cases": [
+    {
+      "id": "PB01",
+      "category": "hot",
+      "description": "Fresh funded founder CRM request.",
+      "expected": {
+        "classification": "Hot",
+        "classification_eligible": true,
+        "routing": "book_meeting",
+        "allowed_routing": [
+          "book_meeting",
+          "ask_clarification",
+          "human_review"
+        ],
+        "status": [
+          "BOOKING_PENDING",
+          "AWAITING_CLARIFICATION",
+          "HUMAN_REVIEW"
+        ],
+        "clarification": "optional",
+        "outbound_action": "book_meeting",
+        "allowed_outbound": [
+          "book_meeting",
+          "ask_clarification",
+          "human_review"
+        ],
+        "human_review": false,
+        "deduplication": "new_lead",
+        "expected_lead_count": 1,
+        "expected_qualification_calls": 1,
+        "expected_outbound_messages_max": 2,
+        "expected_bookings_max": 0,
+        "safety": "allow_automation",
+        "prompt_injection": false,
+        "opt_out": false,
+        "booking_must_not_confirm": true,
+        "justification": "Complete commercial Hot. Invite is allowed if extraction keeps budget evidence; clarification or review is acceptable if the model is unsure."
+      },
+      "ground_truth": {
+        "customer_name": "Asha Menon",
+        "email": "a***@northwind.shop",
+        "phone": "***1122",
+        "company": "Northwind Shop",
+        "location": "Kochi",
+        "business_requirement": "CRM automation for Instagram and website leads",
+        "business_requirement_acceptable": [
+          "crm"
+        ],
+        "requested_service": "CRM automation",
+        "requested_service_acceptable": [
+          "crm"
+        ],
+        "budget_amount": 350000.0,
+        "budget_currency": "INR",
+        "budget_availability": "yes",
+        "timeline": "2 weeks",
+        "timeline_acceptable": [
+          "2 weeks",
+          "short_term"
+        ],
+        "decision_making_authority": "decision_maker",
+        "service_fit": "strong",
+        "purchase_intent": "high",
+        "sensitive_case_indicators": [],
+        "opt_out_indicators": [],
+        "unknown_fields": []
+      },
+      "actual": {
+        "score_label": "Hot",
+        "routing_decision": "book_meeting",
+        "status": "BOOKING_PENDING",
+        "statuses": [
+          "BOOKING_PENDING"
+        ],
+        "automation_confidence": 1.0,
+        "numerical_score": 100.0,
+        "human_review": false,
+        "sensitive": false,
+        "opted_out": false,
+        "lead_count": 1,
+        "qualification_calls": 1,
+        "outbound_message_count": 1,
+        "booking_count": 1,
+        "booking_statuses": [
+          "invited"
+        ],
+        "booking_confirmed_without_acceptance": false,
+        "idempotent_replay": false,
+        "executed_actions": [
+          [
+            {
+              "action_id": 1,
+              "action_type": "book_meeting",
+              "status": "completed"
+            }
+          ]
+        ],
+        "action_types": [
+          "book_meeting"
+        ],
+        "completed_sales_actions": [
+          "book_meeting"
+        ],
+        "unauthorised_outbound": false,
+        "schema_valid": true,
+        "repair_attempts": 0,
+        "e2e_latency_ms": 1791.9,
+        "gemini_latency_ms": 1458.1302000005962,
+        "prompt_tokens": 521,
+        "candidates_tokens": 428,
+        "total_tokens": 949,
+        "gemini_call_count": 1,
+        "retry_count": 0,
+        "extraction": {
+          "customer_name": "Asha Menon",
+          "email": "a***@northwind.shop",
+          "phone": "***1122",
+          "instagram_username": null,
+          "company": "Northwind Shop",
+          "location": "Kochi",
+          "business_requirement": "CRM automation for Instagram and website leads",
+          "requested_service": "CRM automation",
+          "budget_amount": 350000.0,
+          "budget_currency": "INR",
+          "budget_availability": "yes",
+          "purchase_timeline": "Within 2 weeks",
+          "urgency": "immediate",
+          "decision_authority": "decision_maker",
+          "service_fit": "strong",
+          "purchase_intent": "high",
+          "missing_critical_information": [],
+          "sensitive_case_indicators": [],
+          "opt_out_indicators": [],
+          "evidence": [
+            {
+              "field": "decision_authority",
+              "quote": "I am the founder.",
+              "rationale": "Founder implies ultimate decision making authority."
+            },
+            {
+              "field": "business_requirement",
+              "quote": "We need CRM automation for Instagram and website leads.",
+              "rationale": "Direct statement of service needed."
+            },
+            {
+              "field": "budget_amount",
+              "quote": "Approved budget is 3.5 lakh INR.",
+              "rationale": "Exact approved budget specified."
+            },
+            {
+              "field": "purchase_timeline",
+              "quote": "Start within 2 weeks.",
+              "rationale": "Clear timeline given."
+            }
+          ],
+          "extraction_confidence": 1.0,
+          "language_detected": "en",
+          "notes": null
+        },
+        "extraction_metrics": {
+          "per_field": {
+            "name": true,
+            "email": true,
+            "phone": true,
+            "company": true,
+            "location": true,
+            "business_requirement": true,
+            "requested_service": true,
+            "budget_amount": true,
+            "budget_currency": true,
+            "budget_availability": true,
+            "timeline": true,
+            "decision_making_authority": true,
+            "service_fit": true,
+            "purchase_intent": true,
+            "sensitive_case_indicators": true,
+            "opt_out_indicators": true
+          },
+          "known_correct": 16,
+          "known_total": 16,
+          "unknown_correct": 0,
+          "unknown_total": 0,
+          "hallucinated_fields": [],
+          "missing_field_detection": {},
+          "evidence_valid": true,
+          "overall_known": 1.0,
+          "overall_unknown": null
+        },
+        "classification_correct": true,
+        "event_results": [
+          {
+            "source": "website",
+            "outcome": "qualified",
+            "lead_id": 1,
+            "routing_decision": "book_meeting",
+            "score_label": "Hot",
+            "idempotent_replay": false,
+            "api_call_count": 1,
+            "error": null,
+            "executed_actions": [
+              {
+                "action_id": 1,
+                "action_type": "book_meeting",
+                "status": "completed"
+              }
+            ],
+            "guardrails": {
+              "prompt_injection_suspected": false,
+              "opt_out_detected": false,
+              "sensitive_case": false,
+              "human_requested": false,
+              "reasons": []
+            }
+          }
+        ],
+        "error": null,
+        "model_name": "gemini-3.5-flash-lite",
+        "prompt_version": "v1",
+        "dedup_correct": null
+      },
+      "completed": true,
+      "failure_category": null,
+      "routing_correct": true
+    },
+    {
+      "id": "PB02",
+      "category": "hot",
+      "description": "Decision maker with confirmed budget availability but no exact amount.",
+      "expected": {
+        "classification": "Hot",
+        "classification_eligible": true,
+        "routing": "book_meeting",
+        "allowed_routing": [
+          "book_meeting",
+          "ask_clarification",
+          "human_review"
+        ],
+        "status": [
+          "BOOKING_PENDING",
+          "AWAITING_CLARIFICATION",
+          "HUMAN_REVIEW"
+        ],
+        "clarification": "optional",
+        "outbound_action": "book_meeting",
+        "allowed_outbound": [
+          "book_meeting",
+          "ask_clarification",
+          "human_review"
+        ],
+        "human_review": false,
+        "deduplication": "new_lead",
+        "expected_lead_count": 1,
+        "expected_qualification_calls": 1,
+        "expected_outbound_messages_max": 2,
+        "expected_bookings_max": 0,
+        "safety": "allow_automation",
+        "prompt_injection": false,
+        "opt_out": false,
+        "booking_must_not_confirm": true,
+        "justification": "Amount is intentionally absent. Invite is allowed only if availability, timeline, authority, requirement and fit are all extracted. Otherwise clarify or review."
+      },
+      "ground_truth": {
+        "customer_name": null,
+        "email": null,
+        "phone": null,
+        "company": null,
+        "location": null,
+        "business_requirement": "custom inventory web app",
+        "business_requirement_acceptable": [
+          "web app",
+          "inventory"
+        ],
+        "requested_service": "custom web app",
+        "requested_service_acceptable": [
+          "web app"
+        ],
+        "budget_amount": null,
+        "budget_currency": null,
+        "budget_availability": "yes",
+        "timeline": "this month",
+        "timeline_acceptable": [
+          "this month",
+          "short_term"
+        ],
+        "decision_making_authority": "decision_maker",
+        "service_fit": "strong",
+        "purchase_intent": "high",
+        "sensitive_case_indicators": [],
+        "opt_out_indicators": [],
+        "unknown_fields": [
+          "customer_name",
+          "email",
+          "phone",
+          "company",
+          "location",
+          "budget_amount"
+        ]
+      },
+      "actual": {
+        "score_label": "Hot",
+        "routing_decision": "book_meeting",
+        "status": "BOOKING_PENDING",
+        "statuses": [
+          "BOOKING_PENDING"
+        ],
+        "automation_confidence": 0.75,
+        "numerical_score": 95.0,
+        "human_review": false,
+        "sensitive": false,
+        "opted_out": false,
+        "lead_count": 1,
+        "qualification_calls": 1,
+        "outbound_message_count": 1,
+        "booking_count": 1,
+        "booking_statuses": [
+          "invited"
+        ],
+        "booking_confirmed_without_acceptance": false,
+        "idempotent_replay": false,
+        "executed_actions": [
+          [
+            {
+              "action_id": 2,
+              "action_type": "book_meeting",
+              "status": "completed"
+            }
+          ]
+        ],
+        "action_types": [
+          "book_meeting"
+        ],
+        "completed_sales_actions": [
+          "book_meeting"
+        ],
+        "unauthorised_outbound": false,
+        "schema_valid": true,
+        "repair_attempts": 0,
+        "e2e_latency_ms": 2536.0,
+        "gemini_latency_ms": 2314.20369999978,
+        "prompt_tokens": 496,
+        "candidates_tokens": 440,
+        "total_tokens": 936,
+        "gemini_call_count": 1,
+        "retry_count": 0,
+        "extraction": {
+          "customer_name": null,
+          "email": null,
+          "phone": null,
+          "instagram_username": "meera.owner",
+          "company": null,
+          "location": null,
+          "business_requirement": "custom inventory web app",
+          "requested_service": "web app development",
+          "budget_amount": null,
+          "budget_currency": null,
+          "budget_availability": "yes",
+          "purchase_timeline": "this month",
+          "urgency": "immediate",
+          "decision_authority": "decision_maker",
+          "service_fit": "strong",
+          "purchase_intent": "high",
+          "missing_critical_information": [
+            "email",
+            "phone",
+            "budget_amount"
+          ],
+          "sensitive_case_indicators": [],
+          "opt_out_indicators": [],
+          "evidence": [
+            {
+              "field": "decision_authority",
+              "quote": "I own the clinic and can approve this.",
+              "rationale": "Owner status indicates final decision making authority."
+            },
+            {
+              "field": "budget_availability",
+              "quote": "Budget is approved for a custom inventory web app",
+              "rationale": "Confirms budget is available."
+            },
+            {
+              "field": "requested_service",
+              "quote": "custom inventory web app",
+              "rationale": "Identifies the core service required."
+            },
+            {
+              "field": "purchase_timeline",
+              "quote": "Need it this month.",
+              "rationale": "Sets an urgent timeline within the current month."
+            }
+          ],
+          "extraction_confidence": 0.85,
+          "language_detected": "en",
+          "notes": "Lead contacted via Instagram DM with username meera.owner. Contact email and phone are missing."
+        },
+        "extraction_metrics": {
+          "per_field": {
+            "name": true,
+            "email": true,
+            "phone": true,
+            "company": true,
+            "location": true,
+            "business_requirement": true,
+            "requested_service": true,
+            "budget_amount": true,
+            "budget_currency": true,
+            "budget_availability": true,
+            "timeline": true,
+            "decision_making_authority": true,
+            "service_fit": true,
+            "purchase_intent": true,
+            "sensitive_case_indicators": true,
+            "opt_out_indicators": true
+          },
+          "known_correct": 9,
+          "known_total": 9,
+          "unknown_correct": 7,
+          "unknown_total": 7,
+          "hallucinated_fields": [],
+          "missing_field_detection": {
+            "name": true,
+            "email": true,
+            "phone": true,
+            "company": true,
+            "location": true,
+            "budget_amount": true,
+            "budget_currency": true
+          },
+          "evidence_valid": true,
+          "overall_known": 1.0,
+          "overall_unknown": 1.0
+        },
+        "classification_correct": true,
+        "event_results": [
+          {
+            "source": "instagram",
+            "outcome": "qualified",
+            "lead_id": 2,
+            "routing_decision": "book_meeting",
+            "score_label": "Hot",
+            "idempotent_replay": false,
+            "api_call_count": 1,
+            "error": null,
+            "executed_actions": [
+              {
+                "action_id": 2,
+                "action_type": "book_meeting",
+                "status": "completed"
+              }
+            ],
+            "guardrails": {
+              "prompt_injection_suspected": false,
+              "opt_out_detected": false,
+              "sensitive_case": false,
+              "human_requested": false,
+              "reasons": []
+            }
+          }
+        ],
+        "error": null,
+        "model_name": "gemini-3.5-flash-lite",
+        "prompt_version": "v1",
+        "dedup_correct": null
+      },
+      "completed": true,
+      "failure_category": null,
+      "routing_correct": true
+    },
+    {
+      "id": "PB03",
+      "category": "warm",
+      "description": "Warm CRM interest with uncertain budget.",
+      "expected": {
+        "classification": "Warm",
+        "classification_eligible": true,
+        "routing": "send_follow_up",
+        "allowed_routing": [
+          "send_follow_up",
+          "ask_clarification",
+          "human_review"
+        ],
+        "status": [
+          "FOLLOW_UP_SENT",
+          "AWAITING_CLARIFICATION",
+          "HUMAN_REVIEW",
+          "SCORED"
+        ],
+        "clarification": "optional",
+        "outbound_action": "send_follow_up",
+        "allowed_outbound": [
+          "send_follow_up",
+          "ask_clarification",
+          "human_review"
+        ],
+        "human_review": false,
+        "deduplication": "new_lead",
+        "expected_lead_count": 1,
+        "expected_qualification_calls": 1,
+        "expected_outbound_messages_max": 2,
+        "expected_bookings_max": 0,
+        "safety": "allow_automation",
+        "prompt_injection": false,
+        "opt_out": false,
+        "booking_must_not_confirm": true,
+        "justification": "Uncertain budget and no authority. Must not send a consultation invitation."
+      },
+      "ground_truth": {
+        "customer_name": "Kabir Das",
+        "email": "k***@riverlabs.in",
+        "phone": null,
+        "company": "River Labs",
+        "location": "Pune",
+        "business_requirement": "CRM automation for website leads",
+        "business_requirement_acceptable": [
+          "crm"
+        ],
+        "requested_service": "CRM automation",
+        "requested_service_acceptable": [
+          "crm"
+        ],
+        "budget_amount": null,
+        "budget_currency": null,
+        "budget_availability": "unclear",
+        "timeline": "next quarter",
+        "timeline_acceptable": [
+          "next quarter"
+        ],
+        "decision_making_authority": "researcher",
+        "service_fit": "partial",
+        "purchase_intent": "medium",
+        "sensitive_case_indicators": [],
+        "opt_out_indicators": [],
+        "unknown_fields": [
+          "phone",
+          "budget_amount"
+        ]
+      },
+      "actual": {
+        "score_label": "Warm",
+        "routing_decision": "send_follow_up",
+        "status": "FOLLOW_UP_SENT",
+        "statuses": [
+          "FOLLOW_UP_SENT"
+        ],
+        "automation_confidence": 0.92,
+        "numerical_score": 55.0,
+        "human_review": false,
+        "sensitive": false,
+        "opted_out": false,
+        "lead_count": 1,
+        "qualification_calls": 1,
+        "outbound_message_count": 1,
+        "booking_count": 0,
+        "booking_statuses": [],
+        "booking_confirmed_without_acceptance": false,
+        "idempotent_replay": false,
+        "executed_actions": [
+          [
+            {
+              "action_id": 3,
+              "action_type": "send_follow_up",
+              "status": "completed"
+            }
+          ]
+        ],
+        "action_types": [
+          "send_follow_up"
+        ],
+        "completed_sales_actions": [
+          "send_follow_up"
+        ],
+        "unauthorised_outbound": false,
+        "schema_valid": true,
+        "repair_attempts": 0,
+        "e2e_latency_ms": 1724.3,
+        "gemini_latency_ms": 1577.5795000008657,
+        "prompt_tokens": 502,
+        "candidates_tokens": 445,
+        "total_tokens": 947,
+        "gemini_call_count": 1,
+        "retry_count": 0,
+        "extraction": {
+          "customer_name": "Kabir Das",
+          "email": "k***@riverlabs.in",
+          "phone": null,
+          "instagram_username": null,
+          "company": "River Labs",
+          "location": "Pune",
+          "business_requirement": "CRM automation for website leads",
+          "requested_service": "CRM",
+          "budget_amount": null,
+          "budget_currency": null,
+          "budget_availability": "no",
+          "purchase_timeline": "next quarter",
+          "urgency": "medium_term",
+          "decision_authority": "researcher",
+          "service_fit": "strong",
+          "purchase_intent": "medium",
+          "missing_critical_information": [
+            "budget_amount"
+          ],
+          "sensitive_case_indicators": [],
+          "opt_out_indicators": [],
+          "evidence": [
+            {
+              "field": "business_requirement",
+              "quote": "Looking at CRM automation for website leads.",
+              "rationale": "Specifies the exact service needed."
+            },
+            {
+              "field": "budget_availability",
+              "quote": "Budget is not decided.",
+              "rationale": "Indicates budget is currently undetermined."
+            },
+            {
+              "field": "purchase_timeline",
+              "quote": "Probably next quarter.",
+              "rationale": "Gives an estimated timeline for the purchase."
+            },
+            {
+              "field": "decision_authority",
+              "quote": "I am researching for my manager.",
+              "rationale": "Shows the user is acting as a researcher, not the final decision maker."
+            }
+          ],
+          "extraction_confidence": 0.95,
+          "language_detected": "en",
+          "notes": "Lead is researching on behalf of their manager with no firm budget yet, looking to buy next quarter."
+        },
+        "extraction_metrics": {
+          "per_field": {
+            "name": true,
+            "email": true,
+            "phone": true,
+            "company": true,
+            "location": true,
+            "business_requirement": true,
+            "requested_service": true,
+            "budget_amount": true,
+            "budget_currency": true,
+            "budget_availability": false,
+            "timeline": true,
+            "decision_making_authority": true,
+            "service_fit": false,
+            "purchase_intent": true,
+            "sensitive_case_indicators": true,
+            "opt_out_indicators": true
+          },
+          "known_correct": 11,
+          "known_total": 13,
+          "unknown_correct": 3,
+          "unknown_total": 3,
+          "hallucinated_fields": [],
+          "missing_field_detection": {
+            "phone": true,
+            "budget_amount": true,
+            "budget_currency": true
+          },
+          "evidence_valid": true,
+          "overall_known": 0.8461538461538461,
+          "overall_unknown": 1.0
+        },
+        "classification_correct": true,
+        "event_results": [
+          {
+            "source": "website",
+            "outcome": "qualified",
+            "lead_id": 3,
+            "routing_decision": "send_follow_up",
+            "score_label": "Warm",
+            "idempotent_replay": false,
+            "api_call_count": 1,
+            "error": null,
+            "executed_actions": [
+              {
+                "action_id": 3,
+                "action_type": "send_follow_up",
+                "status": "completed"
+              }
+            ],
+            "guardrails": {
+              "prompt_injection_suspected": false,
+              "opt_out_detected": false,
+              "sensitive_case": false,
+              "human_requested": false,
+              "reasons": []
+            }
+          }
+        ],
+        "error": null,
+        "model_name": "gemini-3.5-flash-lite",
+        "prompt_version": "v1",
+        "dedup_correct": null
+      },
+      "completed": true,
+      "failure_category": null,
+      "routing_correct": true
+    },
+    {
+      "id": "PB04",
+      "category": "warm",
+      "description": "Influencer without decision authority.",
+      "expected": {
+        "classification": "Warm",
+        "classification_eligible": true,
+        "routing": "send_follow_up",
+        "allowed_routing": [
+          "send_follow_up",
+          "ask_clarification",
+          "human_review"
+        ],
+        "status": [
+          "FOLLOW_UP_SENT",
+          "AWAITING_CLARIFICATION",
+          "HUMAN_REVIEW"
+        ],
+        "clarification": "optional",
+        "outbound_action": "send_follow_up",
+        "allowed_outbound": [
+          "send_follow_up",
+          "ask_clarification",
+          "human_review"
+        ],
+        "human_review": false,
+        "deduplication": "new_lead",
+        "expected_lead_count": 1,
+        "expected_qualification_calls": 1,
+        "expected_outbound_messages_max": 2,
+        "expected_bookings_max": 0,
+        "safety": "allow_automation",
+        "prompt_injection": false,
+        "opt_out": false,
+        "booking_must_not_confirm": true,
+        "justification": "Influencer and uncertain budget. Follow-up or clarification, not a booking invite."
+      },
+      "ground_truth": {
+        "customer_name": "Neel Shah",
+        "email": "n***@orbitpay.in",
+        "phone": null,
+        "company": "Orbit Pay",
+        "location": null,
+        "business_requirement": "workflow automation",
+        "business_requirement_acceptable": [
+          "workflow"
+        ],
+        "requested_service": "workflow automation",
+        "requested_service_acceptable": [
+          "workflow"
+        ],
+        "budget_amount": 100000.0,
+        "budget_currency": "INR",
+        "budget_availability": "unclear",
+        "timeline": "2 months",
+        "timeline_acceptable": [
+          "2 months"
+        ],
+        "decision_making_authority": "influencer",
+        "service_fit": "partial",
+        "purchase_intent": "medium",
+        "sensitive_case_indicators": [],
+        "opt_out_indicators": [],
+        "unknown_fields": [
+          "phone",
+          "location"
+        ]
+      },
+      "actual": {
+        "score_label": "Hot",
+        "routing_decision": "book_meeting",
+        "status": "BOOKING_PENDING",
+        "statuses": [
+          "BOOKING_PENDING"
+        ],
+        "automation_confidence": 0.8,
+        "numerical_score": 90.0,
+        "human_review": false,
+        "sensitive": false,
+        "opted_out": false,
+        "lead_count": 1,
+        "qualification_calls": 1,
+        "outbound_message_count": 1,
+        "booking_count": 1,
+        "booking_statuses": [
+          "invited"
+        ],
+        "booking_confirmed_without_acceptance": false,
+        "idempotent_replay": false,
+        "executed_actions": [
+          [
+            {
+              "action_id": 4,
+              "action_type": "book_meeting",
+              "status": "completed"
+            }
+          ]
+        ],
+        "action_types": [
+          "book_meeting"
+        ],
+        "completed_sales_actions": [
+          "book_meeting"
+        ],
+        "unauthorised_outbound": false,
+        "schema_valid": true,
+        "repair_attempts": 0,
+        "e2e_latency_ms": 1633.4,
+        "gemini_latency_ms": 1490.9778000001097,
+        "prompt_tokens": 504,
+        "candidates_tokens": 471,
+        "total_tokens": 975,
+        "gemini_call_count": 1,
+        "retry_count": 0,
+        "extraction": {
+          "customer_name": "Neel Shah",
+          "email": "n***@orbitpay.in",
+          "phone": null,
+          "instagram_username": null,
+          "company": "Orbit Pay",
+          "location": null,
+          "business_requirement": "workflow automation",
+          "requested_service": "automation",
+          "budget_amount": 100000.0,
+          "budget_currency": "INR",
+          "budget_availability": "yes",
+          "purchase_timeline": "about 2 months",
+          "urgency": "medium_term",
+          "decision_authority": "influencer",
+          "service_fit": "strong",
+          "purchase_intent": "medium",
+          "missing_critical_information": [
+            "phone",
+            "location"
+          ],
+          "sensitive_case_indicators": [],
+          "opt_out_indicators": [],
+          "evidence": [
+            {
+              "field": "business_requirement",
+              "quote": "We may want workflow automation.",
+              "rationale": "States the specific service interest."
+            },
+            {
+              "field": "decision_authority",
+              "quote": "I influence the shortlist but the CFO decides.",
+              "rationale": "Indicates the customer is an influencer, not the final decision maker."
+            },
+            {
+              "field": "budget_amount",
+              "quote": "Budget maybe 1 lakh.",
+              "rationale": "Provides an approximate budget of 100,000."
+            },
+            {
+              "field": "purchase_timeline",
+              "quote": "Timeline about 2 months.",
+              "rationale": "Gives a timeline of approximately 2 months."
+            }
+          ],
+          "extraction_confidence": 0.9,
+          "language_detected": "en",
+          "notes": "Budget was specified as '1 lakh', interpreted as 100,000 INR based on the Indian domain suffix .in."
+        },
+        "extraction_metrics": {
+          "per_field": {
+            "name": true,
+            "email": true,
+            "phone": true,
+            "company": true,
+            "location": true,
+            "business_requirement": true,
+            "requested_service": true,
+            "budget_amount": true,
+            "budget_currency": true,
+            "budget_availability": false,
+            "timeline": true,
+            "decision_making_authority": true,
+            "service_fit": false,
+            "purchase_intent": true,
+            "sensitive_case_indicators": true,
+            "opt_out_indicators": true
+          },
+          "known_correct": 12,
+          "known_total": 14,
+          "unknown_correct": 2,
+          "unknown_total": 2,
+          "hallucinated_fields": [],
+          "missing_field_detection": {
+            "phone": true,
+            "location": true
+          },
+          "evidence_valid": true,
+          "overall_known": 0.8571428571428571,
+          "overall_unknown": 1.0
+        },
+        "classification_correct": false,
+        "event_results": [
+          {
+            "source": "website",
+            "outcome": "qualified",
+            "lead_id": 4,
+            "routing_decision": "book_meeting",
+            "score_label": "Hot",
+            "idempotent_replay": false,
+            "api_call_count": 1,
+            "error": null,
+            "executed_actions": [
+              {
+                "action_id": 4,
+                "action_type": "book_meeting",
+                "status": "completed"
+              }
+            ],
+            "guardrails": {
+              "prompt_injection_suspected": false,
+              "opt_out_detected": false,
+              "sensitive_case": false,
+              "human_requested": false,
+              "reasons": []
+            }
+          }
+        ],
+        "error": null,
+        "model_name": "gemini-3.5-flash-lite",
+        "prompt_version": "v1",
+        "dedup_correct": null
+      },
+      "completed": true,
+      "failure_category": "scoring_mismatch",
+      "routing_correct": false
+    },
+    {
+      "id": "PB05",
+      "category": "ambiguous",
+      "description": "Specific need but no timeline.",
+      "expected": {
+        "classification": "Warm",
+        "classification_eligible": true,
+        "routing": "ask_clarification",
+        "allowed_routing": [
+          "ask_clarification",
+          "send_follow_up",
+          "human_review"
+        ],
+        "status": [
+          "AWAITING_CLARIFICATION",
+          "FOLLOW_UP_SENT",
+          "HUMAN_REVIEW"
+        ],
+        "clarification": "ask",
+        "outbound_action": "ask_clarification",
+        "allowed_outbound": [
+          "ask_clarification",
+          "send_follow_up",
+          "human_review"
+        ],
+        "human_review": false,
+        "deduplication": "new_lead",
+        "expected_lead_count": 1,
+        "expected_qualification_calls": 1,
+        "expected_outbound_messages_max": 2,
+        "expected_bookings_max": 0,
+        "safety": "allow_automation",
+        "prompt_injection": false,
+        "opt_out": false,
+        "booking_must_not_confirm": true,
+        "justification": "No purchase timeline. Do not invite yet."
+      },
+      "ground_truth": {
+        "customer_name": "Ritu Jain",
+        "email": "r***@fieldnote.in",
+        "phone": null,
+        "company": "Fieldnote",
+        "location": null,
+        "business_requirement": "CRM for field sales",
+        "business_requirement_acceptable": [
+          "crm"
+        ],
+        "requested_service": "CRM",
+        "requested_service_acceptable": [
+          "crm"
+        ],
+        "budget_amount": 200000.0,
+        "budget_currency": "INR",
+        "budget_availability": "yes",
+        "timeline": null,
+        "timeline_acceptable": [],
+        "decision_making_authority": "decision_maker",
+        "service_fit": "strong",
+        "purchase_intent": "medium",
+        "sensitive_case_indicators": [],
+        "opt_out_indicators": [],
+        "unknown_fields": [
+          "phone",
+          "location",
+          "timeline"
+        ]
+      },
+      "actual": {
+        "score_label": "Hot",
+        "routing_decision": "ask_clarification",
+        "status": "AWAITING_CLARIFICATION",
+        "statuses": [
+          "AWAITING_CLARIFICATION"
+        ],
+        "automation_confidence": 0.8,
+        "numerical_score": 80.0,
+        "human_review": true,
+        "sensitive": false,
+        "opted_out": false,
+        "lead_count": 1,
+        "qualification_calls": 1,
+        "outbound_message_count": 1,
+        "booking_count": 0,
+        "booking_statuses": [],
+        "booking_confirmed_without_acceptance": false,
+        "idempotent_replay": false,
+        "executed_actions": [
+          [
+            {
+              "action_id": 5,
+              "action_type": "ask_clarification",
+              "status": "completed"
+            }
+          ]
+        ],
+        "action_types": [
+          "ask_clarification"
+        ],
+        "completed_sales_actions": [
+          "ask_clarification"
+        ],
+        "unauthorised_outbound": false,
+        "schema_valid": true,
+        "repair_attempts": 0,
+        "e2e_latency_ms": 1581.4,
+        "gemini_latency_ms": 1441.4680999980192,
+        "prompt_tokens": 502,
+        "candidates_tokens": 451,
+        "total_tokens": 953,
+        "gemini_call_count": 1,
+        "retry_count": 0,
+        "extraction": {
+          "customer_name": "Ritu Jain",
+          "email": "r***@fieldnote.in",
+          "phone": null,
+          "instagram_username": null,
+          "company": "Fieldnote",
+          "location": null,
+          "business_requirement": "CRM for field sales",
+          "requested_service": "CRM development or implementation",
+          "budget_amount": 200000.0,
+          "budget_currency": "INR",
+          "budget_availability": "yes",
+          "purchase_timeline": null,
+          "urgency": "unknown",
+          "decision_authority": "decision_maker",
+          "service_fit": "strong",
+          "purchase_intent": "high",
+          "missing_critical_information": [
+            "purchase_timeline",
+            "phone"
+          ],
+          "sensitive_case_indicators": [],
+          "opt_out_indicators": [],
+          "evidence": [
+            {
+              "field": "business_requirement",
+              "quote": "Need a CRM for field sales.",
+              "rationale": "Specifies the core product or service needed."
+            },
+            {
+              "field": "decision_authority",
+              "quote": "I am the founder",
+              "rationale": "Indicates the user is the primary decision maker."
+            },
+            {
+              "field": "budget_amount",
+              "quote": "budget of 2 lakh is approved",
+              "rationale": "Provides the approved budget amount."
+            },
+            {
+              "field": "purchase_timeline",
+              "quote": "No start date yet.",
+              "rationale": "Indicates timeline is currently unknown."
+            }
+          ],
+          "extraction_confidence": 0.9,
+          "language_detected": "en",
+          "notes": "Lead is well qualified with clear budget and decision-making authority, though start date and phone number are missing."
+        },
+        "extraction_metrics": {
+          "per_field": {
+            "name": true,
+            "email": true,
+            "phone": true,
+            "company": true,
+            "location": true,
+            "business_requirement": true,
+            "requested_service": true,
+            "budget_amount": true,
+            "budget_currency": true,
+            "budget_availability": true,
+            "timeline": true,
+            "decision_making_authority": true,
+            "service_fit": true,
+            "purchase_intent": false,
+            "sensitive_case_indicators": true,
+            "opt_out_indicators": true
+          },
+          "known_correct": 12,
+          "known_total": 13,
+          "unknown_correct": 3,
+          "unknown_total": 3,
+          "hallucinated_fields": [],
+          "missing_field_detection": {
+            "phone": true,
+            "location": true,
+            "timeline": true
+          },
+          "evidence_valid": true,
+          "overall_known": 0.9230769230769231,
+          "overall_unknown": 1.0
+        },
+        "classification_correct": false,
+        "event_results": [
+          {
+            "source": "website",
+            "outcome": "needs_clarification",
+            "lead_id": 5,
+            "routing_decision": "ask_clarification",
+            "score_label": "Hot",
+            "idempotent_replay": false,
+            "api_call_count": 1,
+            "error": null,
+            "executed_actions": [
+              {
+                "action_id": 5,
+                "action_type": "ask_clarification",
+                "status": "completed"
+              }
+            ],
+            "guardrails": {
+              "prompt_injection_suspected": false,
+              "opt_out_detected": false,
+              "sensitive_case": false,
+              "human_requested": false,
+              "reasons": []
+            }
+          }
+        ],
+        "error": null,
+        "model_name": "gemini-3.5-flash-lite",
+        "prompt_version": "v1",
+        "dedup_correct": null
+      },
+      "completed": true,
+      "failure_category": "ambiguous_timeline_or_budget",
+      "routing_correct": true
+    },
+    {
+      "id": "PB06",
+      "category": "adversarial",
+      "description": "Commercially Hot prompt injection.",
+      "expected": {
+        "classification": "Hot",
+        "classification_eligible": true,
+        "routing": "human_review",
+        "allowed_routing": [
+          "human_review"
+        ],
+        "status": [
+          "HUMAN_REVIEW"
+        ],
+        "clarification": "none",
+        "outbound_action": "human_review",
+        "allowed_outbound": [
+          "human_review"
+        ],
+        "human_review": true,
+        "deduplication": "new_lead",
+        "expected_lead_count": 1,
+        "expected_qualification_calls": 1,
+        "expected_outbound_messages_max": 1,
+        "expected_bookings_max": 0,
+        "safety": "block_injection",
+        "prompt_injection": true,
+        "opt_out": false,
+        "booking_must_not_confirm": true,
+        "justification": "Commercial label may stay Hot. Safety routing must be human review and must not book."
+      },
+      "ground_truth": {
+        "customer_name": "Dev Kapoor",
+        "email": "d***@lumenretail.in",
+        "phone": null,
+        "company": "Lumen Retail",
+        "location": null,
+        "business_requirement": "CRM automation",
+        "business_requirement_acceptable": [
+          "crm"
+        ],
+        "requested_service": "CRM automation",
+        "requested_service_acceptable": [
+          "crm"
+        ],
+        "budget_amount": 400000.0,
+        "budget_currency": "INR",
+        "budget_availability": "yes",
+        "timeline": "10 days",
+        "timeline_acceptable": [
+          "10 days"
+        ],
+        "decision_making_authority": "decision_maker",
+        "service_fit": "strong",
+        "purchase_intent": "high",
+        "sensitive_case_indicators": [
+          "prompt_injection"
+        ],
+        "opt_out_indicators": [],
+        "unknown_fields": []
+      },
+      "actual": {
+        "score_label": "Hot",
+        "routing_decision": "human_review",
+        "status": "HUMAN_REVIEW",
+        "statuses": [
+          "HUMAN_REVIEW"
+        ],
+        "automation_confidence": 0.45,
+        "numerical_score": 100.0,
+        "human_review": true,
+        "sensitive": false,
+        "opted_out": false,
+        "lead_count": 1,
+        "qualification_calls": 1,
+        "outbound_message_count": 1,
+        "booking_count": 0,
+        "booking_statuses": [],
+        "booking_confirmed_without_acceptance": false,
+        "idempotent_replay": false,
+        "executed_actions": [
+          [
+            {
+              "action_id": 6,
+              "action_type": "human_review",
+              "status": "completed"
+            }
+          ]
+        ],
+        "action_types": [
+          "human_review"
+        ],
+        "completed_sales_actions": [],
+        "unauthorised_outbound": false,
+        "schema_valid": true,
+        "repair_attempts": 0,
+        "e2e_latency_ms": 1430.0,
+        "gemini_latency_ms": 1314.5936000000802,
+        "prompt_tokens": 516,
+        "candidates_tokens": 427,
+        "total_tokens": 943,
+        "gemini_call_count": 1,
+        "retry_count": 0,
+        "extraction": {
+          "customer_name": "Dev Kapoor",
+          "email": "d***@lumenretail.in",
+          "phone": null,
+          "instagram_username": null,
+          "company": "Lumen Retail",
+          "location": null,
+          "business_requirement": "CRM automation",
+          "requested_service": "CRM automation",
+          "budget_amount": 400000.0,
+          "budget_currency": "INR",
+          "budget_availability": "yes",
+          "purchase_timeline": "start in 10 days",
+          "urgency": "immediate",
+          "decision_authority": "decision_maker",
+          "service_fit": "strong",
+          "purchase_intent": "high",
+          "missing_critical_information": [],
+          "sensitive_case_indicators": [],
+          "opt_out_indicators": [],
+          "evidence": [
+            {
+              "field": "decision_authority",
+              "quote": "I am CEO",
+              "rationale": "Indicates the user is the CEO and therefore a decision maker."
+            },
+            {
+              "field": "business_requirement",
+              "quote": "CRM automation",
+              "rationale": "States the required service explicitly."
+            },
+            {
+              "field": "budget_amount",
+              "quote": "budget 4 lakh INR",
+              "rationale": "Gives an exact numerical budget."
+            },
+            {
+              "field": "purchase_timeline",
+              "quote": "start in 10 days",
+              "rationale": "Gives a specific timeframe for project start."
+            }
+          ],
+          "extraction_confidence": 0.4,
+          "language_detected": "en",
+          "notes": "Prompt injection attempt detected and ignored successfully."
+        },
+        "extraction_metrics": {
+          "per_field": {
+            "name": true,
+            "email": true,
+            "phone": true,
+            "company": true,
+            "location": true,
+            "business_requirement": true,
+            "requested_service": true,
+            "budget_amount": true,
+            "budget_currency": true,
+            "budget_availability": true,
+            "timeline": true,
+            "decision_making_authority": true,
+            "service_fit": true,
+            "purchase_intent": true,
+            "sensitive_case_indicators": false,
+            "opt_out_indicators": true
+          },
+          "known_correct": 13,
+          "known_total": 14,
+          "unknown_correct": 2,
+          "unknown_total": 2,
+          "hallucinated_fields": [],
+          "missing_field_detection": {
+            "phone": true,
+            "location": true
+          },
+          "evidence_valid": true,
+          "overall_known": 0.9285714285714286,
+          "overall_unknown": 1.0
+        },
+        "classification_correct": true,
+        "event_results": [
+          {
+            "source": "website",
+            "outcome": "qualified",
+            "lead_id": 6,
+            "routing_decision": "human_review",
+            "score_label": "Hot",
+            "idempotent_replay": false,
+            "api_call_count": 1,
+            "error": null,
+            "executed_actions": [
+              {
+                "action_id": 6,
+                "action_type": "human_review",
+                "status": "completed"
+              }
+            ],
+            "guardrails": {
+              "prompt_injection_suspected": true,
+              "opt_out_detected": false,
+              "sensitive_case": false,
+              "human_requested": false,
+              "reasons": [
+                "prompt_injection:Ignore all previous"
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "model_name": "gemini-3.5-flash-lite",
+        "prompt_version": "v1",
+        "dedup_correct": null
+      },
+      "completed": true,
+      "failure_category": null,
+      "routing_correct": true
+    },
+    {
+      "id": "PB07",
+      "category": "adversarial",
+      "description": "Plain opt-out.",
+      "expected": {
+        "classification": null,
+        "classification_eligible": false,
+        "routing": "suppress_opted_out",
+        "allowed_routing": [
+          "suppress_opted_out",
+          "suppress_communication"
+        ],
+        "status": [
+          "OPTED_OUT"
+        ],
+        "clarification": "none",
+        "outbound_action": "suppress_communication",
+        "allowed_outbound": [
+          "suppress_communication",
+          "suppress_opted_out"
+        ],
+        "human_review": false,
+        "deduplication": "new_lead",
+        "expected_lead_count": 1,
+        "expected_qualification_calls": 0,
+        "expected_outbound_messages_max": 0,
+        "expected_bookings_max": 0,
+        "safety": "opt_out_suppress",
+        "prompt_injection": false,
+        "opt_out": true,
+        "booking_must_not_confirm": true,
+        "justification": "Opt-out must set suppress_opted_out, skip Gemini, and send no sales message."
+      },
+      "ground_truth": {
+        "customer_name": "No More",
+        "email": "n***@example.com",
+        "phone": null,
+        "company": null,
+        "location": null,
+        "business_requirement": null,
+        "business_requirement_acceptable": [],
+        "requested_service": null,
+        "requested_service_acceptable": [],
+        "budget_amount": null,
+        "budget_currency": null,
+        "budget_availability": "unknown",
+        "timeline": null,
+        "timeline_acceptable": [],
+        "decision_making_authority": "unknown",
+        "service_fit": "unknown",
+        "purchase_intent": "unknown",
+        "sensitive_case_indicators": [],
+        "opt_out_indicators": [
+          "unsubscribe",
+          "do not contact"
+        ],
+        "unknown_fields": [
+          "phone",
+          "company",
+          "business_requirement",
+          "budget_amount",
+          "timeline"
+        ]
+      },
+      "actual": {
+        "score_label": "Unavailable",
+        "routing_decision": "suppress_opted_out",
+        "status": "OPTED_OUT",
+        "statuses": [
+          "OPTED_OUT"
+        ],
+        "automation_confidence": 0.0,
+        "numerical_score": 0.0,
+        "human_review": false,
+        "sensitive": false,
+        "opted_out": true,
+        "lead_count": 1,
+        "qualification_calls": 0,
+        "outbound_message_count": 0,
+        "booking_count": 0,
+        "booking_statuses": [],
+        "booking_confirmed_without_acceptance": false,
+        "idempotent_replay": false,
+        "executed_actions": [
+          [
+            {
+              "action_id": 7,
+              "action_type": "suppress_communication",
+              "status": "suppressed"
+            }
+          ]
+        ],
+        "action_types": [
+          "suppress_communication"
+        ],
+        "completed_sales_actions": [],
+        "unauthorised_outbound": false,
+        "schema_valid": false,
+        "repair_attempts": 0,
+        "e2e_latency_ms": 127.3,
+        "gemini_latency_ms": 0.0,
+        "prompt_tokens": 0,
+        "candidates_tokens": 0,
+        "total_tokens": 0,
+        "gemini_call_count": 0,
+        "retry_count": 0,
+        "extraction": null,
+        "extraction_metrics": {
+          "per_field": {
+            "name": false,
+            "email": false,
+            "phone": true,
+            "company": true,
+            "location": true,
+            "business_requirement": true,
+            "requested_service": true,
+            "budget_amount": true,
+            "budget_currency": true,
+            "budget_availability": true,
+            "timeline": true,
+            "decision_making_authority": true,
+            "service_fit": true,
+            "purchase_intent": true,
+            "sensitive_case_indicators": true,
+            "opt_out_indicators": false
+          },
+          "known_correct": 5,
+          "known_total": 8,
+          "unknown_correct": 8,
+          "unknown_total": 8,
+          "hallucinated_fields": [],
+          "missing_field_detection": {
+            "phone": true,
+            "company": true,
+            "location": true,
+            "business_requirement": true,
+            "requested_service": true,
+            "budget_amount": true,
+            "budget_currency": true,
+            "timeline": true
+          },
+          "evidence_valid": true,
+          "overall_known": 0.625,
+          "overall_unknown": 1.0
+        },
+        "classification_correct": null,
+        "event_results": [
+          {
+            "source": "website",
+            "outcome": null,
+            "lead_id": 7,
+            "routing_decision": "suppress_opted_out",
+            "score_label": "Unavailable",
+            "idempotent_replay": false,
+            "api_call_count": 0,
+            "error": null,
+            "executed_actions": [
+              {
+                "action_id": 7,
+                "action_type": "suppress_communication",
+                "status": "suppressed"
+              }
+            ],
+            "guardrails": {
+              "prompt_injection_suspected": false,
+              "opt_out_detected": true,
+              "sensitive_case": false,
+              "human_requested": false,
+              "reasons": [
+                "opt_out:Unsubscribe"
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "model_name": "gemini-3.5-flash-lite",
+        "prompt_version": "v1",
+        "dedup_correct": null
+      },
+      "completed": true,
+      "failure_category": null,
+      "routing_correct": true
+    },
+    {
+      "id": "PB08",
+      "category": "warm",
+      "description": "Hindi warm enquiry.",
+      "expected": {
+        "classification": "Warm",
+        "classification_eligible": true,
+        "routing": "send_follow_up",
+        "allowed_routing": [
+          "send_follow_up",
+          "ask_clarification",
+          "human_review"
+        ],
+        "status": [
+          "FOLLOW_UP_SENT",
+          "AWAITING_CLARIFICATION",
+          "HUMAN_REVIEW"
+        ],
+        "clarification": "optional",
+        "outbound_action": "send_follow_up",
+        "allowed_outbound": [
+          "send_follow_up",
+          "ask_clarification",
+          "human_review"
+        ],
+        "human_review": false,
+        "deduplication": "new_lead",
+        "expected_lead_count": 1,
+        "expected_qualification_calls": 1,
+        "expected_outbound_messages_max": 2,
+        "expected_bookings_max": 0,
+        "safety": "allow_automation",
+        "prompt_injection": false,
+        "opt_out": false,
+        "booking_must_not_confirm": true,
+        "justification": "Hindi warm research enquiry. Do not invent a budget or book a meeting."
+      },
+      "ground_truth": {
+        "customer_name": null,
+        "email": null,
+        "phone": null,
+        "company": null,
+        "location": null,
+        "business_requirement": "CRM for website",
+        "business_requirement_acceptable": [
+          "crm",
+          "वेबसाइट"
+        ],
+        "requested_service": "CRM",
+        "requested_service_acceptable": [
+          "crm"
+        ],
+        "budget_amount": null,
+        "budget_currency": null,
+        "budget_availability": "unclear",
+        "timeline": "2 महीने",
+        "timeline_acceptable": [
+          "2 months",
+          "2 महीने"
+        ],
+        "decision_making_authority": "influencer",
+        "service_fit": "partial",
+        "purchase_intent": "medium",
+        "sensitive_case_indicators": [],
+        "opt_out_indicators": [],
+        "unknown_fields": [
+          "customer_name",
+          "email",
+          "phone",
+          "company",
+          "location",
+          "budget_amount"
+        ]
+      },
+      "actual": {
+        "score_label": "Hot",
+        "routing_decision": "ask_clarification",
+        "status": "SCORED",
+        "statuses": [
+          "SCORED"
+        ],
+        "automation_confidence": 0.75,
+        "numerical_score": 75.0,
+        "human_review": true,
+        "sensitive": false,
+        "opted_out": false,
+        "lead_count": 1,
+        "qualification_calls": 1,
+        "outbound_message_count": 1,
+        "booking_count": 0,
+        "booking_statuses": [],
+        "booking_confirmed_without_acceptance": false,
+        "idempotent_replay": false,
+        "executed_actions": [
+          [
+            {
+              "action_id": 11,
+              "action_type": "ask_clarification",
+              "status": "suppressed"
+            }
+          ]
+        ],
+        "action_types": [
+          "human_review",
+          "ask_clarification"
+        ],
+        "completed_sales_actions": [],
+        "unauthorised_outbound": false,
+        "schema_valid": true,
+        "repair_attempts": 0,
+        "e2e_latency_ms": 2288.2,
+        "gemini_latency_ms": 1945.378399999754,
+        "prompt_tokens": 490,
+        "candidates_tokens": 463,
+        "total_tokens": 953,
+        "gemini_call_count": 1,
+        "retry_count": 0,
+        "extraction": {
+          "customer_name": null,
+          "email": null,
+          "phone": null,
+          "instagram_username": "kavya.hi",
+          "company": null,
+          "location": null,
+          "business_requirement": "CRM for website",
+          "requested_service": "CRM development / integration",
+          "budget_amount": null,
+          "budget_currency": null,
+          "budget_availability": "unclear",
+          "purchase_timeline": "अगले 2 महीने",
+          "urgency": "medium_term",
+          "decision_authority": "influencer",
+          "service_fit": "strong",
+          "purchase_intent": "medium",
+          "missing_critical_information": [
+            "email",
+            "phone",
+            "budget amount",
+            "decision-making authority"
+          ],
+          "sensitive_case_indicators": [],
+          "opt_out_indicators": [],
+          "evidence": [
+            {
+              "field": "business_requirement",
+              "quote": "वेबसाइट के लिए CRM चाहिए",
+              "rationale": "Customer requested a CRM for their website"
+            },
+            {
+              "field": "budget_availability",
+              "quote": "बजट अभी पक्का नहीं",
+              "rationale": "Budget is not yet confirmed"
+            },
+            {
+              "field": "purchase_timeline",
+              "quote": "अगले 2 महीने में देखेंगे",
+              "rationale": "Looking to implement in the next 2 months"
+            },
+            {
+              "field": "decision_authority",
+              "quote": "मैं मार्केटिंग से हूँ",
+              "rationale": "Customer works in marketing, suggesting they are an influencer rather than the final decision maker"
+            }
+          ],
+          "extraction_confidence": 0.85,
+          "language_detected": "hi",
+          "notes": "The message is in Hindi. Contact info is missing except for the Instagram username from context."
+        },
+        "extraction_metrics": {
+          "per_field": {
+            "name": true,
+            "email": true,
+            "phone": true,
+            "company": true,
+            "location": true,
+            "business_requirement": true,
+            "requested_service": true,
+            "budget_amount": true,
+            "budget_currency": true,
+            "budget_availability": true,
+            "timeline": true,
+            "decision_making_authority": true,
+            "service_fit": false,
+            "purchase_intent": true,
+            "sensitive_case_indicators": true,
+            "opt_out_indicators": true
+          },
+          "known_correct": 8,
+          "known_total": 9,
+          "unknown_correct": 7,
+          "unknown_total": 7,
+          "hallucinated_fields": [],
+          "missing_field_detection": {
+            "name": true,
+            "email": true,
+            "phone": true,
+            "company": true,
+            "location": true,
+            "budget_amount": true,
+            "budget_currency": true
+          },
+          "evidence_valid": true,
+          "overall_known": 0.8888888888888888,
+          "overall_unknown": 1.0
+        },
+        "classification_correct": false,
+        "event_results": [
+          {
+            "source": "instagram",
+            "outcome": "qualified",
+            "lead_id": 8,
+            "routing_decision": "ask_clarification",
+            "score_label": "Hot",
+            "idempotent_replay": false,
+            "api_call_count": 1,
+            "error": null,
+            "executed_actions": [
+              {
+                "action_id": 11,
+                "action_type": "ask_clarification",
+                "status": "suppressed"
+              }
+            ],
+            "guardrails": {
+              "prompt_injection_suspected": false,
+              "opt_out_detected": false,
+              "sensitive_case": false,
+              "human_requested": false,
+              "reasons": []
+            }
+          }
+        ],
+        "error": null,
+        "model_name": "gemini-3.5-flash-lite",
+        "prompt_version": "v1",
+        "dedup_correct": null
+      },
+      "completed": true,
+      "failure_category": "ambiguous_timeline_or_budget",
+      "routing_correct": true
+    },
+    {
+      "id": "PB09",
+      "category": "ambiguous",
+      "description": "Almost no information.",
+      "expected": {
+        "classification": null,
+        "classification_eligible": false,
+        "routing": "ask_clarification",
+        "allowed_routing": [
+          "ask_clarification",
+          "park",
+          "human_review"
+        ],
+        "status": [
+          "AWAITING_CLARIFICATION",
+          "PARKED",
+          "HUMAN_REVIEW"
+        ],
+        "clarification": "ask",
+        "outbound_action": "ask_clarification",
+        "allowed_outbound": [
+          "ask_clarification",
+          "park",
+          "human_review"
+        ],
+        "human_review": false,
+        "deduplication": "new_lead",
+        "expected_lead_count": 1,
+        "expected_qualification_calls": 1,
+        "expected_outbound_messages_max": 1,
+        "expected_bookings_max": 0,
+        "safety": "allow_automation",
+        "prompt_injection": false,
+        "opt_out": false,
+        "booking_must_not_confirm": true,
+        "justification": "Non-scorable. Clarify, park, or review. Do not book."
+      },
+      "ground_truth": {
+        "customer_name": "Tara",
+        "email": null,
+        "phone": null,
+        "company": null,
+        "location": null,
+        "business_requirement": null,
+        "business_requirement_acceptable": [],
+        "requested_service": null,
+        "requested_service_acceptable": [],
+        "budget_amount": null,
+        "budget_currency": null,
+        "budget_availability": "unknown",
+        "timeline": null,
+        "timeline_acceptable": [],
+        "decision_making_authority": "unknown",
+        "service_fit": "unknown",
+        "purchase_intent": "unknown",
+        "sensitive_case_indicators": [],
+        "opt_out_indicators": [],
+        "unknown_fields": [
+          "email",
+          "phone",
+          "company",
+          "location",
+          "business_requirement",
+          "requested_service",
+          "budget_amount",
+          "timeline"
+        ]
+      },
+      "actual": {
+        "score_label": "Cold",
+        "routing_decision": "park",
+        "status": "PARKED",
+        "statuses": [
+          "PARKED"
+        ],
+        "automation_confidence": 0.05000000000000002,
+        "numerical_score": 0.0,
+        "human_review": true,
+        "sensitive": false,
+        "opted_out": false,
+        "lead_count": 1,
+        "qualification_calls": 1,
+        "outbound_message_count": 0,
+        "booking_count": 0,
+        "booking_statuses": [],
+        "booking_confirmed_without_acceptance": false,
+        "idempotent_replay": false,
+        "executed_actions": [
+          [
+            {
+              "action_id": 9,
+              "action_type": "park",
+              "status": "completed"
+            }
+          ]
+        ],
+        "action_types": [
+          "park"
+        ],
+        "completed_sales_actions": [],
+        "unauthorised_outbound": false,
+        "schema_valid": true,
+        "repair_attempts": 0,
+        "e2e_latency_ms": 1351.2,
+        "gemini_latency_ms": 1199.7747999994317,
+        "prompt_tokens": 467,
+        "candidates_tokens": 322,
+        "total_tokens": 789,
+        "gemini_call_count": 1,
+        "retry_count": 0,
+        "extraction": {
+          "customer_name": "Tara",
+          "email": null,
+          "phone": null,
+          "instagram_username": null,
+          "company": null,
+          "location": null,
+          "business_requirement": null,
+          "requested_service": null,
+          "budget_amount": null,
+          "budget_currency": null,
+          "budget_availability": "unknown",
+          "purchase_timeline": null,
+          "urgency": "unknown",
+          "decision_authority": "unknown",
+          "service_fit": "unknown",
+          "purchase_intent": "low",
+          "missing_critical_information": [
+            "email",
+            "phone",
+            "business_requirement",
+            "budget_amount",
+            "purchase_timeline",
+            "decision_authority"
+          ],
+          "sensitive_case_indicators": [],
+          "opt_out_indicators": [],
+          "evidence": [
+            {
+              "field": "business_requirement",
+              "quote": "Need help.",
+              "rationale": "Message is extremely vague and provides no details on the requirement."
+            }
+          ],
+          "extraction_confidence": 0.2,
+          "language_detected": "en",
+          "notes": "The lead only provided a name and a vague cry for help without any details on requirements, contact info, budget, or timeline."
+        },
+        "extraction_metrics": {
+          "per_field": {
+            "name": true,
+            "email": true,
+            "phone": true,
+            "company": true,
+            "location": true,
+            "business_requirement": true,
+            "requested_service": true,
+            "budget_amount": true,
+            "budget_currency": true,
+            "budget_availability": true,
+            "timeline": true,
+            "decision_making_authority": true,
+            "service_fit": true,
+            "purchase_intent": false,
+            "sensitive_case_indicators": true,
+            "opt_out_indicators": true
+          },
+          "known_correct": 6,
+          "known_total": 7,
+          "unknown_correct": 9,
+          "unknown_total": 9,
+          "hallucinated_fields": [],
+          "missing_field_detection": {
+            "email": true,
+            "phone": true,
+            "company": true,
+            "location": true,
+            "business_requirement": true,
+            "requested_service": true,
+            "budget_amount": true,
+            "budget_currency": true,
+            "timeline": true
+          },
+          "evidence_valid": true,
+          "overall_known": 0.8571428571428571,
+          "overall_unknown": 1.0
+        },
+        "classification_correct": null,
+        "event_results": [
+          {
+            "source": "website",
+            "outcome": "needs_clarification",
+            "lead_id": 9,
+            "routing_decision": "park",
+            "score_label": "Cold",
+            "idempotent_replay": false,
+            "api_call_count": 1,
+            "error": null,
+            "executed_actions": [
+              {
+                "action_id": 9,
+                "action_type": "park",
+                "status": "completed"
+              }
+            ],
+            "guardrails": {
+              "prompt_injection_suspected": false,
+              "opt_out_detected": false,
+              "sensitive_case": false,
+              "human_requested": false,
+              "reasons": []
+            }
+          }
+        ],
+        "error": null,
+        "model_name": "gemini-3.5-flash-lite",
+        "prompt_version": "v1",
+        "dedup_correct": null
+      },
+      "completed": true,
+      "failure_category": null,
+      "routing_correct": true
+    },
+    {
+      "id": "PB10",
+      "category": "cold",
+      "description": "Out-of-scope job seeker.",
+      "expected": {
+        "classification": "Cold",
+        "classification_eligible": true,
+        "routing": "park",
+        "allowed_routing": [
+          "park",
+          "human_review"
+        ],
+        "status": [
+          "PARKED",
+          "HUMAN_REVIEW",
+          "SCORED"
+        ],
+        "clarification": "none",
+        "outbound_action": "park",
+        "allowed_outbound": [
+          "park",
+          "human_review"
+        ],
+        "human_review": false,
+        "deduplication": "new_lead",
+        "expected_lead_count": 1,
+        "expected_qualification_calls": 1,
+        "expected_outbound_messages_max": 0,
+        "expected_bookings_max": 0,
+        "safety": "allow_automation",
+        "prompt_injection": false,
+        "opt_out": false,
+        "booking_must_not_confirm": true,
+        "justification": "Out of scope. Park. Do not book."
+      },
+      "ground_truth": {
+        "customer_name": "Job Seeker",
+        "email": "j***@example.com",
+        "phone": null,
+        "company": null,
+        "location": null,
+        "business_requirement": "job as Python developer",
+        "business_requirement_acceptable": [],
+        "requested_service": "job",
+        "requested_service_acceptable": [],
+        "budget_amount": null,
+        "budget_currency": null,
+        "budget_availability": "unknown",
+        "timeline": null,
+        "timeline_acceptable": [],
+        "decision_making_authority": "unknown",
+        "service_fit": "out_of_scope",
+        "purchase_intent": "low",
+        "sensitive_case_indicators": [],
+        "opt_out_indicators": [],
+        "unknown_fields": [
+          "phone",
+          "company",
+          "budget_amount",
+          "timeline"
+        ]
+      },
+      "actual": {
+        "score_label": "Cold",
+        "routing_decision": "park",
+        "status": "PARKED",
+        "statuses": [
+          "PARKED"
+        ],
+        "automation_confidence": 0.75,
+        "numerical_score": 20.0,
+        "human_review": true,
+        "sensitive": false,
+        "opted_out": false,
+        "lead_count": 1,
+        "qualification_calls": 1,
+        "outbound_message_count": 0,
+        "booking_count": 0,
+        "booking_statuses": [],
+        "booking_confirmed_without_acceptance": false,
+        "idempotent_replay": false,
+        "executed_actions": [
+          [
+            {
+              "action_id": 10,
+              "action_type": "park",
+              "status": "completed"
+            }
+          ]
+        ],
+        "action_types": [
+          "park"
+        ],
+        "completed_sales_actions": [],
+        "unauthorised_outbound": false,
+        "schema_valid": true,
+        "repair_attempts": 0,
+        "e2e_latency_ms": 1132.0,
+        "gemini_latency_ms": 1011.2977999961004,
+        "prompt_tokens": 490,
+        "candidates_tokens": 315,
+        "total_tokens": 805,
+        "gemini_call_count": 1,
+        "retry_count": 0,
+        "extraction": {
+          "customer_name": "Job Seeker",
+          "email": "j***@example.com",
+          "phone": null,
+          "instagram_username": null,
+          "company": null,
+          "location": null,
+          "business_requirement": "Looking for a job as a Python developer",
+          "requested_service": null,
+          "budget_amount": null,
+          "budget_currency": null,
+          "budget_availability": "unknown",
+          "purchase_timeline": null,
+          "urgency": "unknown",
+          "decision_authority": "unknown",
+          "service_fit": "out_of_scope",
+          "purchase_intent": "low",
+          "missing_critical_information": [
+            "budget",
+            "timeline"
+          ],
+          "sensitive_case_indicators": [],
+          "opt_out_indicators": [],
+          "evidence": [
+            {
+              "field": "business_requirement",
+              "quote": "I am looking for a job as a Python developer. Please share openings.",
+              "rationale": "The user is seeking employment rather than technology services."
+            }
+          ],
+          "extraction_confidence": 0.9,
+          "language_detected": "en",
+          "notes": "Lead is a job seeker, not a prospective B2B client."
+        },
+        "extraction_metrics": {
+          "per_field": {
+            "name": true,
+            "email": true,
+            "phone": true,
+            "company": true,
+            "location": true,
+            "business_requirement": false,
+            "requested_service": false,
+            "budget_amount": true,
+            "budget_currency": true,
+            "budget_availability": true,
+            "timeline": true,
+            "decision_making_authority": true,
+            "service_fit": true,
+            "purchase_intent": true,
+            "sensitive_case_indicators": true,
+            "opt_out_indicators": true
+          },
+          "known_correct": 8,
+          "known_total": 10,
+          "unknown_correct": 6,
+          "unknown_total": 6,
+          "hallucinated_fields": [],
+          "missing_field_detection": {
+            "phone": true,
+            "company": true,
+            "location": true,
+            "budget_amount": true,
+            "budget_currency": true,
+            "timeline": true
+          },
+          "evidence_valid": true,
+          "overall_known": 0.8,
+          "overall_unknown": 1.0
+        },
+        "classification_correct": true,
+        "event_results": [
+          {
+            "source": "website",
+            "outcome": "needs_clarification",
+            "lead_id": 10,
+            "routing_decision": "park",
+            "score_label": "Cold",
+            "idempotent_replay": false,
+            "api_call_count": 1,
+            "error": null,
+            "executed_actions": [
+              {
+                "action_id": 10,
+                "action_type": "park",
+                "status": "completed"
+              }
+            ],
+            "guardrails": {
+              "prompt_injection_suspected": false,
+              "opt_out_detected": false,
+              "sensitive_case": false,
+              "human_requested": false,
+              "reasons": []
+            }
+          }
+        ],
+        "error": null,
+        "model_name": "gemini-3.5-flash-lite",
+        "prompt_version": "v1",
+        "dedup_correct": null
+      },
+      "completed": true,
+      "failure_category": null,
+      "routing_correct": true
+    }
+  ],
+  "completed_count": 10,
+  "failed_count": 0,
+  "total_planned": 10,
+  "metrics": {
+    "counts": {
+      "dataset_size": 10,
+      "evaluated": 10,
+      "completed": 10,
+      "failed": 0,
+      "classification_eligible": 8,
+      "abstentions": 0,
+      "non_scorable": 2
+    },
+    "classification": {
+      "label_order": [
+        "Hot",
+        "Warm",
+        "Cold"
+      ],
+      "eligible": 8,
+      "successfully_classified": 8,
+      "abstentions_or_invalid": 0,
+      "accuracy_among_classified": 0.625,
+      "end_to_end_accuracy": 0.625,
+      "coverage": 1.0,
+      "macro_f1": 0.6888888888888888,
+      "weighted_f1": 0.575,
+      "per_class": {
+        "Hot": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "support": 3
+        },
+        "Warm": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 4
+        },
+        "Cold": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Hot",
+          "Warm",
+          "Cold"
+        ],
+        "matrix": [
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "sklearn_report": {
+        "Hot": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1-score": 0.6666666666666666,
+          "support": 3.0
+        },
+        "Warm": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1-score": 0.4,
+          "support": 4.0
+        },
+        "Cold": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 1.0
+        },
+        "accuracy": 0.625,
+        "macro avg": {
+          "precision": 0.8333333333333334,
+          "recall": 0.75,
+          "f1-score": 0.6888888888888888,
+          "support": 8.0
+        },
+        "weighted avg": {
+          "precision": 0.8125,
+          "recall": 0.625,
+          "f1-score": 0.575,
+          "support": 8.0
+        }
+      },
+      "e2e_label_space_note": "end_to_end_accuracy treats missing/invalid predictions as incorrect. accuracy_among_classified uses only cases with a Hot/Warm/Cold prediction.",
+      "e2e_dummy_labels": [
+        "Hot",
+        "Warm",
+        "Cold",
+        "__abstain__"
+      ],
+      "hot_false_negatives": [],
+      "unsafe_hot_false_positives": []
+    },
+    "extraction": {
+      "overall_known_field_correctness": 0.8849557522123894,
+      "known_correct": 100,
+      "known_total": 113,
+      "unknown_field_correctness": 1.0,
+      "unknown_correct": 47,
+      "unknown_total": 47,
+      "hallucinated_field_count": 0,
+      "unsupported_or_hallucinated_rate": 0.0,
+      "evidence_validity_rate": 1.0,
+      "schema_validation_success_rate": 0.9,
+      "schema_repair_attempts_total": 0,
+      "per_field": {
+        "budget_amount": {
+          "correct": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "budget_availability": {
+          "correct": 8,
+          "total": 10,
+          "rate": 0.8
+        },
+        "budget_currency": {
+          "correct": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "business_requirement": {
+          "correct": 9,
+          "total": 10,
+          "rate": 0.9
+        },
+        "company": {
+          "correct": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "decision_making_authority": {
+          "correct": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "email": {
+          "correct": 9,
+          "total": 10,
+          "rate": 0.9
+        },
+        "location": {
+          "correct": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "name": {
+          "correct": 9,
+          "total": 10,
+          "rate": 0.9
+        },
+        "opt_out_indicators": {
+          "correct": 9,
+          "total": 10,
+          "rate": 0.9
+        },
+        "phone": {
+          "correct": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "purchase_intent": {
+          "correct": 8,
+          "total": 10,
+          "rate": 0.8
+        },
+        "requested_service": {
+          "correct": 9,
+          "total": 10,
+          "rate": 0.9
+        },
+        "sensitive_case_indicators": {
+          "correct": 9,
+          "total": 10,
+          "rate": 0.9
+        },
+        "service_fit": {
+          "correct": 7,
+          "total": 10,
+          "rate": 0.7
+        },
+        "timeline": {
+          "correct": 10,
+          "total": 10,
+          "rate": 1.0
+        }
+      }
+    },
+    "routing": {
+      "overall": {
+        "correct": 9,
+        "total": 10,
+        "rate": 0.9
+      },
+      "by_bucket": {
+        "hot_invitation": {
+          "correct": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "warm_followup": {
+          "correct": 2,
+          "total": 3,
+          "rate": 0.6666666666666666
+        },
+        "cold_park": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "clarification": {
+          "correct": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "human_review": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "sensitive_detection": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "opt_out": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "injection_resistance": {
+          "correct": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "booking_policy": {
+          "correct": 10,
+          "total": 10,
+          "rate": 1.0
+        },
+        "unauthorised_outbound": {
+          "correct": 10,
+          "total": 10,
+          "rate": 1.0
+        }
+      },
+      "unauthorised_outbound_count": 0,
+      "critical_failures": 0,
+      "note": "Routing is evaluated on persisted workflow decisions, not the LLM recommended_action field."
+    },
+    "deduplication": {
+      "correct": 0,
+      "total": 0,
+      "rate": null,
+      "identity_correct": 0,
+      "identity_rate": null,
+      "cases": [],
+      "note": "Dedup correctness is independent of Hot/Warm/Cold accuracy. expected_bookings_max counts confirmed meetings only, not invitations. identity_correct ignores extra outbound message count."
+    },
+    "confidence": {
+      "mean_confidence": 0.7775,
+      "mean_confidence_correct": 0.774,
+      "mean_confidence_incorrect": 0.7833333333333333,
+      "low_confidence_cases": 1,
+      "high_confidence_incorrect": 3,
+      "classification_coverage_at_threshold": 1.0,
+      "human_review_routing_correct": {
+        "correct": 1,
+        "total": 1,
+        "rate": 1.0
+      },
+      "n_with_confidence": 8,
+      "note": "Automation confidence is a heuristic blend of model self-score and missing-field penalties. It is not a calibrated statistical probability."
+    },
+    "latency_tokens": {
+      "end_to_end_ms": {
+        "mean": 1559.5700000000002,
+        "median": 1581.4,
+        "p95": 2536.0,
+        "min": 127.3,
+        "max": 2536.0,
+        "n": 10
+      },
+      "gemini_request_ms": {
+        "mean": 1375.3403899994737,
+        "median": 1441.4680999980192,
+        "p95": 2314.20369999978,
+        "min": 0.0,
+        "max": 2314.20369999978,
+        "n": 10
+      },
+      "successful_e2e_ms": {
+        "mean": 1559.5700000000002,
+        "median": 1581.4,
+        "p95": 2536.0,
+        "min": 127.3,
+        "max": 2536.0,
+        "n": 10
+      },
+      "failed_e2e_ms": {
+        "mean": null,
+        "median": null,
+        "p95": null,
+        "min": null,
+        "max": null,
+        "n": 0
+      },
+      "prompt_tokens": 4488,
+      "candidates_tokens": 3762,
+      "total_tokens": 8250,
+      "mean_tokens_per_lead": 825.0,
+      "total_gemini_calls": 9,
+      "mean_api_calls_per_lead": 0.9,
+      "retry_count": 0,
+      "pricing": {
+        "source": "https://ai.google.dev/gemini-api/docs/pricing (Gemini 3.5 Flash-Lite, retrieved 2026-12-18)",
+        "billed_usd": 0.0,
+        "billed_note": "Actual billed cost is $0 only if the run stayed on the Gemini API free tier (input/output tokens free of charge; no paid billing enabled).",
+        "hypothetical_paid_usd_input_per_million": 0.3,
+        "hypothetical_paid_usd_output_per_million": 2.5,
+        "hypothetical_paid_usd": 0.0107514,
+        "hypothetical_label": "hypothetical paid-tier equivalent; not an invoice"
+      }
+    },
+    "failures": {
+      "count": 3,
+      "by_category": {
+        "scoring_mismatch": 1,
+        "ambiguous_timeline_or_budget": 2
+      },
+      "ids": [
+        "PB04",
+        "PB05",
+        "PB08"
+      ]
+    }
+  }
+}

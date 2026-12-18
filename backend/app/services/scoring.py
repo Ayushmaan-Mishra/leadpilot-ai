@@ -16,6 +16,8 @@ from app.schemas.qualification import (
 )
 
 RUBRIC_VERSION = "scoring_v1"
+# Post-benchmark action gate. Does not change Hot/Warm/Cold points or thresholds.
+ACTION_POLICY_VERSION = "action_eligibility_v1"
 
 # Configurable thresholds (Hot 75–100, Warm 40–74, Cold 0–39)
 HOT_MIN = 75
@@ -48,6 +50,7 @@ class ScoreResult:
     routing_decision: RoutingDecision
     overrides: list[str] = field(default_factory=list)
     scoring_unavailable: bool = False
+    action_policy_version: str = ACTION_POLICY_VERSION
 
     def signals_dict(self) -> dict[str, Any]:
         return {
@@ -226,6 +229,43 @@ def compute_automation_confidence(
     return score, factors
 
 
+def hot_invite_eligible(extraction: QualificationExtraction) -> tuple[bool, str]:
+    """Whether a Hot score may send a consultation invitation.
+
+    Classification is unchanged. A Hot label is not enough when budget, timeline,
+    authority, requirement, or fit evidence is missing.
+    An exact amount is not required when budget availability is explicitly yes
+    and the other signals are present.
+    """
+    req_pts, _ = _requirement_points(extraction)
+    bud_pts, _ = _budget_points(extraction)
+    tim_pts, _ = _timeline_bucket(extraction)
+    fit_ok = extraction.service_fit in {ServiceFit.STRONG, ServiceFit.PARTIAL}
+    budget_reliable = bud_pts >= 20
+    evidence_fields = " ".join((item.field or "") for item in (extraction.evidence or [])).lower()
+    if extraction.budget_amount is not None and "budget" not in evidence_fields:
+        budget_reliable = False
+    timeline_ok = tim_pts >= 15
+    requirement_ok = req_pts >= 20
+    authority_ok = extraction.decision_authority == DecisionAuthority.DECISION_MAKER or (
+        extraction.decision_authority == DecisionAuthority.INFLUENCER and budget_reliable
+    )
+    if requirement_ok and budget_reliable and timeline_ok and authority_ok and fit_ok:
+        return True, "hot_invite_eligible"
+    missing = []
+    if not requirement_ok:
+        missing.append("specific_requirement")
+    if not budget_reliable:
+        missing.append("reliable_budget")
+    if not timeline_ok:
+        missing.append("purchase_timeline")
+    if not authority_ok:
+        missing.append("decision_authority")
+    if not fit_ok:
+        missing.append("service_fit")
+    return False, "missing:" + ",".join(missing)
+
+
 def default_routing(
     label: ScoreLabel,
     *,
@@ -268,6 +308,11 @@ def score_lead(
     overrides: list[str] = []
 
     if extraction is None:
+        routing = RoutingDecision.HUMAN_REVIEW
+        overrides = ["scoring_unavailable_on_extraction_failure"]
+        if opted_out:
+            routing = RoutingDecision.SUPPRESS_OPTED_OUT
+            overrides.append("opt_out_suppresses_without_extraction")
         return ScoreResult(
             numerical_score=0.0,
             score_label=ScoreLabel.UNAVAILABLE,
@@ -276,8 +321,8 @@ def score_lead(
             evidence=[],
             confidence=automation_confidence,
             rubric_version=RUBRIC_VERSION,
-            routing_decision=RoutingDecision.HUMAN_REVIEW,
-            overrides=["scoring_unavailable_on_extraction_failure"],
+            routing_decision=routing,
+            overrides=overrides,
             scoring_unavailable=True,
         )
 
@@ -308,10 +353,8 @@ def score_lead(
         )
 
     if prompt_injection:
-        overrides.append("prompt_injection_cap")
-        if label == ScoreLabel.HOT:
-            label = ScoreLabel.WARM
-            total = min(total, HOT_MIN - 1)
+        # Safety routing only. Do not downgrade a commercial Hot/Warm/Cold label.
+        overrides.append("prompt_injection_forces_human_review")
 
     # Minimum budget assumption: none defined — do not penalise small budgets further
     if MIN_SERVICE_BUDGET is not None and extraction.budget_amount is not None:
@@ -337,7 +380,20 @@ def score_lead(
         sensitive=sensitive,
         force_park=force_park,
     )
-    if low_conf and routing == RoutingDecision.HUMAN_REVIEW:
+    if prompt_injection and not opted_out:
+        routing = RoutingDecision.HUMAN_REVIEW
+    elif (
+        routing == RoutingDecision.BOOK_MEETING
+        and extraction is not None
+        and not opted_out
+        and not sensitive
+    ):
+        eligible, eligibility_reason = hot_invite_eligible(extraction)
+        overrides.append(ACTION_POLICY_VERSION)
+        if not eligible:
+            routing = RoutingDecision.ASK_CLARIFICATION
+            overrides.append(f"hot_invite_withheld:{eligibility_reason}")
+    if low_conf and routing == RoutingDecision.HUMAN_REVIEW and not opted_out:
         overrides.append("low_confidence_forces_human_review")
     if force_park:
         overrides.append("out_of_scope_or_noncommercial_park")

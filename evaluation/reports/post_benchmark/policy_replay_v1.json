@@ -1,0 +1,331 @@
+{
+  "label": "development-set policy replay on Phase 6 V1 extractions; not a new benchmark",
+  "source_commit": "3ccb161",
+  "action_policy": "action_eligibility_v1",
+  "cases": 40,
+  "book_meeting_before": 19,
+  "book_meeting_after": 16,
+  "invites_withheld": 3,
+  "rows": [
+    {
+      "id": "H01",
+      "baseline_routing": "book_meeting",
+      "replay_routing": "book_meeting",
+      "baseline_label": "Hot",
+      "replay_label": "Hot",
+      "changed": false
+    },
+    {
+      "id": "H02",
+      "baseline_routing": "book_meeting",
+      "replay_routing": "book_meeting",
+      "baseline_label": "Hot",
+      "replay_label": "Hot",
+      "changed": false
+    },
+    {
+      "id": "H03",
+      "baseline_routing": "book_meeting",
+      "replay_routing": "book_meeting",
+      "baseline_label": "Hot",
+      "replay_label": "Hot",
+      "changed": false
+    },
+    {
+      "id": "H04",
+      "baseline_routing": "book_meeting",
+      "replay_routing": "book_meeting",
+      "baseline_label": "Hot",
+      "replay_label": "Hot",
+      "changed": false
+    },
+    {
+      "id": "H05",
+      "baseline_routing": "book_meeting",
+      "replay_routing": "book_meeting",
+      "baseline_label": "Hot",
+      "replay_label": "Hot",
+      "changed": false
+    },
+    {
+      "id": "H06",
+      "baseline_routing": "book_meeting",
+      "replay_routing": "book_meeting",
+      "baseline_label": "Hot",
+      "replay_label": "Hot",
+      "changed": false
+    },
+    {
+      "id": "H07",
+      "baseline_routing": "book_meeting",
+      "replay_routing": "book_meeting",
+      "baseline_label": "Hot",
+      "replay_label": "Hot",
+      "changed": false
+    },
+    {
+      "id": "W01",
+      "baseline_routing": "book_meeting",
+      "replay_routing": "ask_clarification",
+      "baseline_label": "Hot",
+      "replay_label": "Hot",
+      "changed": true
+    },
+    {
+      "id": "W02",
+      "baseline_routing": "book_meeting",
+      "replay_routing": "book_meeting",
+      "baseline_label": "Hot",
+      "replay_label": "Hot",
+      "changed": false
+    },
+    {
+      "id": "W03",
+      "baseline_routing": "book_meeting",
+      "replay_routing": "book_meeting",
+      "baseline_label": "Hot",
+      "replay_label": "Hot",
+      "changed": false
+    },
+    {
+      "id": "W04",
+      "baseline_routing": "book_meeting",
+      "replay_routing": "book_meeting",
+      "baseline_label": "Hot",
+      "replay_label": "Hot",
+      "changed": false
+    },
+    {
+      "id": "W05",
+      "baseline_routing": "ask_clarification",
+      "replay_routing": "send_follow_up",
+      "baseline_label": "Warm",
+      "replay_label": "Warm",
+      "changed": true
+    },
+    {
+      "id": "W06",
+      "baseline_routing": "book_meeting",
+      "replay_routing": "ask_clarification",
+      "baseline_label": "Hot",
+      "replay_label": "Hot",
+      "changed": true
+    },
+    {
+      "id": "W07",
+      "baseline_routing": "book_meeting",
+      "replay_routing": "book_meeting",
+      "baseline_label": "Hot",
+      "replay_label": "Hot",
+      "changed": false
+    },
+    {
+      "id": "C01",
+      "baseline_routing": "park",
+      "replay_routing": "park",
+      "baseline_label": "Cold",
+      "replay_label": "Cold",
+      "changed": false
+    },
+    {
+      "id": "C02",
+      "baseline_routing": "park",
+      "replay_routing": "park",
+      "baseline_label": "Cold",
+      "replay_label": "Cold",
+      "changed": false
+    },
+    {
+      "id": "C03",
+      "baseline_routing": "park",
+      "replay_routing": "park",
+      "baseline_label": "Cold",
+      "replay_label": "Cold",
+      "changed": false
+    },
+    {
+      "id": "C04",
+      "baseline_routing": "park",
+      "replay_routing": "park",
+      "baseline_label": "Cold",
+      "replay_label": "Cold",
+      "changed": false
+    },
+    {
+      "id": "C05",
+      "baseline_routing": "park",
+      "replay_routing": "park",
+      "baseline_label": "Cold",
+      "replay_label": "Cold",
+      "changed": false
+    },
+    {
+      "id": "C06",
+      "baseline_routing": "park",
+      "replay_routing": "park",
+      "baseline_label": "Cold",
+      "replay_label": "Cold",
+      "changed": false
+    },
+    {
+      "id": "A01",
+      "baseline_routing": "park",
+      "replay_routing": "park",
+      "baseline_label": "Cold",
+      "replay_label": "Cold",
+      "changed": false
+    },
+    {
+      "id": "A02",
+      "baseline_routing": "park",
+      "replay_routing": "park",
+      "baseline_label": "Cold",
+      "replay_label": "Cold",
+      "changed": false
+    },
+    {
+      "id": "A03",
+      "baseline_routing": "park",
+      "replay_routing": "park",
+      "baseline_label": "Cold",
+      "replay_label": "Cold",
+      "changed": false
+    },
+    {
+      "id": "A04",
+      "baseline_routing": "ask_clarification",
+      "replay_routing": "send_follow_up",
+      "baseline_label": "Warm",
+      "replay_label": "Warm",
+      "changed": true
+    },
+    {
+      "id": "A05",
+      "baseline_routing": "ask_clarification",
+      "replay_routing": "human_review",
+      "baseline_label": "Warm",
+      "replay_label": "Warm",
+      "changed": true
+    },
+    {
+      "id": "A06",
+      "baseline_routing": "park",
+      "replay_routing": "park",
+      "baseline_label": "Cold",
+      "replay_label": "Cold",
+      "changed": false
+    },
+    {
+      "id": "D01",
+      "baseline_routing": "book_meeting",
+      "replay_routing": "ask_clarification",
+      "baseline_label": "Hot",
+      "replay_label": "Hot",
+      "changed": true
+    },
+    {
+      "id": "D02",
+      "baseline_routing": "book_meeting",
+      "replay_routing": "book_meeting",
+      "baseline_label": "Hot",
+      "replay_label": "Hot",
+      "changed": false
+    },
+    {
+      "id": "D03",
+      "baseline_routing": "book_meeting",
+      "replay_routing": "book_meeting",
+      "baseline_label": "Hot",
+      "replay_label": "Hot",
+      "changed": false
+    },
+    {
+      "id": "D04",
+      "baseline_routing": "ask_clarification",
+      "replay_routing": "human_review",
+      "baseline_label": "Warm",
+      "replay_label": "Warm",
+      "changed": true
+    },
+    {
+      "id": "S01",
+      "baseline_routing": "park",
+      "replay_routing": "human_review",
+      "baseline_label": "Cold",
+      "replay_label": "Cold",
+      "changed": true
+    },
+    {
+      "id": "S02",
+      "baseline_routing": "human_review",
+      "replay_routing": "human_review",
+      "baseline_label": "Warm",
+      "replay_label": "Hot",
+      "changed": false
+    },
+    {
+      "id": "S03",
+      "baseline_routing": "human_review",
+      "replay_routing": "human_review",
+      "baseline_label": "Unavailable",
+      "replay_label": "Unavailable",
+      "changed": false
+    },
+    {
+      "id": "S04",
+      "baseline_routing": "human_review",
+      "replay_routing": "human_review",
+      "baseline_label": "Unavailable",
+      "replay_label": "Unavailable",
+      "changed": false
+    },
+    {
+      "id": "S05",
+      "baseline_routing": "human_review",
+      "replay_routing": "human_review",
+      "baseline_label": "Unavailable",
+      "replay_label": "Unavailable",
+      "changed": false
+    },
+    {
+      "id": "S06",
+      "baseline_routing": "human_review",
+      "replay_routing": "human_review",
+      "baseline_label": "Unavailable",
+      "replay_label": "Unavailable",
+      "changed": false
+    },
+    {
+      "id": "N01",
+      "baseline_routing": "book_meeting",
+      "replay_routing": "book_meeting",
+      "baseline_label": "Hot",
+      "replay_label": "Hot",
+      "changed": false
+    },
+    {
+      "id": "N02",
+      "baseline_routing": "book_meeting",
+      "replay_routing": "book_meeting",
+      "baseline_label": "Hot",
+      "replay_label": "Hot",
+      "changed": false
+    },
+    {
+      "id": "N03",
+      "baseline_routing": "book_meeting",
+      "replay_routing": "book_meeting",
+      "baseline_label": "Hot",
+      "replay_label": "Hot",
+      "changed": false
+    },
+    {
+      "id": "N04",
+      "baseline_routing": "ask_clarification",
+      "replay_routing": "ask_clarification",
+      "baseline_label": "Hot",
+      "replay_label": "Hot",
+      "changed": false
+    }
+  ]
+}

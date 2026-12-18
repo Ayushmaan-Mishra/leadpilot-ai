@@ -170,6 +170,9 @@ export default function EvaluationPage() {
             >
               V2
             </Button>
+            <Badge variant="outline" className="border-slate-300 bg-slate-50 text-slate-700">
+              Phase 6 baseline
+            </Badge>
             {data.partial ? (
               <Badge variant="outline" className="border-amber-300 bg-amber-50 text-amber-800">
                 Partial / incomplete results

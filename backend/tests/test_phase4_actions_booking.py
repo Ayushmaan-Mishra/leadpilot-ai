@@ -45,7 +45,7 @@ def _hot() -> QualificationExtraction:
         service_fit=ServiceFit.STRONG,
         purchase_intent=PurchaseIntent.HIGH,
         evidence=[
-            {"field": "budget_amount", "quote": "INR 3,00,000", "rationale": "budget"},
+            {"field": "budget_amount", "quote": "Budget INR 300000", "rationale": "budget"},
             {"field": "business_requirement", "quote": "CRM automation", "rationale": "need"},
         ],
         extraction_confidence=0.95,

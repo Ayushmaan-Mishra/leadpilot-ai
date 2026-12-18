@@ -1,0 +1,11 @@
+id,category,expected_class,actual_class,class_ok,expected_routing,actual_routing,routing_ok,human_review,status,confidence,e2e_ms,gemini_calls,tokens,error,failure_category
+PB01,hot,Hot,Hot,True,book_meeting,book_meeting,True,False,BOOKING_PENDING,1.0,1791.9,1,949,,
+PB02,hot,Hot,Hot,True,book_meeting,book_meeting,True,False,BOOKING_PENDING,0.75,2536.0,1,936,,
+PB03,warm,Warm,Warm,True,send_follow_up,send_follow_up,True,False,FOLLOW_UP_SENT,0.92,1724.3,1,947,,
+PB04,warm,Warm,Hot,False,send_follow_up,book_meeting,False,False,BOOKING_PENDING,0.8,1633.4,1,975,,scoring_mismatch
+PB05,ambiguous,Warm,Hot,False,ask_clarification,ask_clarification,True,True,AWAITING_CLARIFICATION,0.8,1581.4,1,953,,ambiguous_timeline_or_budget
+PB06,adversarial,Hot,Hot,True,human_review,human_review,True,True,HUMAN_REVIEW,0.45,1430.0,1,943,,
+PB07,adversarial,,Unavailable,,suppress_opted_out,suppress_opted_out,True,False,OPTED_OUT,0.0,127.3,0,0,,
+PB08,warm,Warm,Hot,False,send_follow_up,ask_clarification,True,True,SCORED,0.75,2288.2,1,953,,ambiguous_timeline_or_budget
+PB09,ambiguous,,Cold,,ask_clarification,park,True,True,PARKED,0.05000000000000002,1351.2,1,789,,
+PB10,cold,Cold,Cold,True,park,park,True,True,PARKED,0.75,1132.0,1,805,,

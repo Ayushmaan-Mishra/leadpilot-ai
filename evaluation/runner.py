@@ -359,7 +359,7 @@ def run_benchmark(
     if resume and results_path.exists():
         existing = json.loads(results_path.read_text(encoding="utf-8"))
         for row in existing.get("cases") or []:
-            if row.get("completed") or row.get("actual"):
+            if row.get("completed") and not (row.get("actual") or {}).get("error"):
                 completed_ids.add(row["id"])
 
     db_path = db_path or (output_dir / f"_eval_{prompt_version}.sqlite")

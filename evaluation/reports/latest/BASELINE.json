@@ -1,0 +1,24 @@
+{
+  "benchmark_role": "phase6_baseline",
+  "frozen_at": "2026-12-18",
+  "application_commit": "3ccb161",
+  "model": "gemini-3.5-flash-lite",
+  "dataset": "evaluation/datasets/lead_benchmark_v1.json",
+  "dataset_sha256": "6efb77aaefafbeda4e3349dea5393b8b63f40beb72484b5a07195bdf5bad2e4f",
+  "prompt_v1_sha256": "3b5eda93c95d9314ebfacc79c2d53ed0678f6d9684fa4ea74674cf2e30d7ca45",
+  "prompt_v2_sha256": "980b7a54be6e8158a3b66e90fab640cfb704b8760a15f0c23241998b67723cda",
+  "scoring_rubric": "scoring_v1",
+  "thresholds": {"hot_min": 75, "warm_min": 40},
+  "confidence_policy": "heuristic automation confidence < 0.70 routes Hot/Warm to human_review; not a calibrated probability",
+  "action_policy_at_measurement": "scoring_v1 default routing: Hot -> book_meeting unless opt-out, sensitive, clarification, park, or low confidence",
+  "do_not_overwrite": [
+    "qualification_v1_results.json",
+    "qualification_v2_results.json",
+    "comparison.json",
+    "evaluation_report.md",
+    "dashboard.json",
+    "failures.json",
+    "case_results.csv"
+  ],
+  "note": "Phase 7 changes (opt-out routing field, injection classification, action_eligibility_v1) are measured separately under evaluation/reports/post_benchmark/."
+}

@@ -336,8 +336,9 @@ def qualification_node(
 
             guardrails = state.get("guardrails") or GuardrailFlags()
             if guardrails.prompt_injection_suspected:
+                # Do not rewrite commercial fields. Confidence is capped so automation
+                # does not treat an injected instruction as high-certainty evidence.
                 data = extraction.model_dump()
-                data["purchase_intent"] = "unknown"
                 data["extraction_confidence"] = min(float(extraction.extraction_confidence), 0.4)
                 extraction = QualificationExtraction.model_validate(data)
 

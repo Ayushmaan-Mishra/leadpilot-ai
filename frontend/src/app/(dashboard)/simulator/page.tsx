@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { PageHeader } from "@/components/shared/page-header";
@@ -47,6 +47,7 @@ export default function SimulatorPage() {
   );
   const [username, setUsername] = useState("priya.bright");
   const [qualify, setQualify] = useState(true);
+  const lastStamp = useRef("");
 
   const refreshEventId = () => setEventId(uid(source === "website" ? "web" : "ig"));
 
@@ -216,6 +217,8 @@ export default function SimulatorPage() {
     setLeadDetail(null);
     const currentEventId = eventId;
     try {
+      const stamp = replay && lastStamp.current ? lastStamp.current : new Date().toISOString();
+      lastStamp.current = stamp;
       let res: Record<string, unknown>;
       if (source === "website") {
         res = await api.webhookWebsite(
@@ -228,7 +231,7 @@ export default function SimulatorPage() {
             company: company || null,
             location: location || null,
             message,
-            submitted_at: new Date().toISOString(),
+            submitted_at: stamp,
           },
           qualify,
         );
@@ -245,7 +248,7 @@ export default function SimulatorPage() {
             company: company || null,
             text: message,
             message,
-            timestamp: new Date().toISOString(),
+            timestamp: stamp,
           },
           qualify,
         );

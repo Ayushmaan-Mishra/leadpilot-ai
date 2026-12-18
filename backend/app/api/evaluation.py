@@ -13,6 +13,19 @@ from app.core.config import PROJECT_ROOT
 router = APIRouter(prefix="/api/evaluation", tags=["evaluation"])
 
 REPORT_DIR = PROJECT_ROOT / "evaluation" / "reports" / "latest"
+BASELINE = {
+    "benchmark_role": "phase6_baseline",
+    "baseline_commit": "3ccb161",
+    "scoring_rubric": "scoring_v1",
+    "confidence_policy": "heuristic threshold 0.70; not a calibrated probability",
+    "action_policy_at_benchmark": "Hot score routed to book_meeting unless an older safety override applied",
+    "current_action_policy": "action_eligibility_v1",
+    "default_prompt": "qualification_v1",
+    "note": (
+        "Numbers in this payload are the frozen Phase 6 baseline. "
+        "Later opt-out, injection, and invite-eligibility changes are not folded into these metrics."
+    ),
+}
 ALLOWED_FILES = {
     "dashboard": "dashboard.json",
     "comparison": "comparison.json",
@@ -39,6 +52,7 @@ def evaluation_latest(variant: str | None = Query(default=None, description="v1 
             "message": "No evaluation/reports/latest/dashboard.json yet. Run python -m evaluation.run_benchmark --both",
         }
     data = json.loads(dashboard_path.read_text(encoding="utf-8"))
+    data["baseline"] = BASELINE
     if variant in {"v1", "v2"}:
         selected = data.get(variant)
         return {
@@ -50,6 +64,7 @@ def evaluation_latest(variant: str | None = Query(default=None, description="v1 
             "dataset_size": data.get("dataset_size"),
             "category_counts": data.get("category_counts"),
             "dataset_sha256": data.get("dataset_sha256"),
+            "baseline": BASELINE,
             "selected_variant": variant,
             "variant": selected,
             "comparison": data.get("comparison"),
