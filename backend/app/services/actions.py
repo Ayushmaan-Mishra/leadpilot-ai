@@ -622,12 +622,23 @@ def route_decision_to_actions(
         return actions
 
     if decision == RoutingDecision.ASK_CLARIFICATION.value:
+        questions = list(clarifying_questions or [])
+        if not questions:
+            # A Hot score can be withheld with no missing-field list, for example when
+            # budget is "unclear" rather than unknown. Still ask one question.
+            questions = [
+                {
+                    "field": "purchase_readiness",
+                    "language": "en",
+                    "text": "Before we schedule a consultation, could you confirm whether a budget is approved, who will decide, and when you want to start?",
+                }
+            ]
         a = enqueue_action(
             db,
             lead_id=lead.id,
             action_type=ActionType.ASK_CLARIFICATION.value,
             idempotency_key=base_key,
-            payload={"questions": clarifying_questions or []},
+            payload={"questions": questions},
             webhook_event_id=webhook_event_id,
             correlation_id=correlation_id,
         )

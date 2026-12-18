@@ -177,6 +177,30 @@ def test_hot_invite_accept_slot_confirm(monkeypatch):
         db.close()
 
 
+def test_withheld_invite_sends_clarification_without_question_list(monkeypatch):
+    """Hot invite withheld for missing budget evidence must still ask a question."""
+    data = _hot().model_dump()
+    data["evidence"] = [{"field": "business_requirement", "quote": "CRM automation", "rationale": "need"}]
+    _patch_provider(monkeypatch, QualificationExtraction.model_validate(data))
+    payload = {
+        "submission_id": "p4-withheld-clarify-1",
+        "name": "Ananya Mehta",
+        "email": "ananya.withheld@brightretail.in",
+        "phone": "+919800000799",
+        "company": "Bright Retail",
+        "message": "Need CRM automation. Founder. Budget INR 300000. Start in two weeks.",
+        "submitted_at": "2026-03-10T10:00:00Z",
+    }
+    r = client.post("/api/webhooks/website", json=payload).json()
+    assert r["score"]["score_label"] == "Hot"
+    assert r["routing_decision"] == "ask_clarification"
+    actions = client.get(f"/api/leads/{r['lead_id']}/actions").json()["items"]
+    clarification = next(a for a in actions if a["action_type"] == "ask_clarification")
+    assert clarification["status"] == "completed"
+    lead = client.get(f"/api/leads/{r['lead_id']}").json()
+    assert lead["status"] == "AWAITING_CLARIFICATION"
+
+
 def test_booking_cancel_and_reschedule(monkeypatch):
     _patch_provider(monkeypatch, _hot())
     payload = {

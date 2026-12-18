@@ -119,7 +119,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="min-w-0 flex-1">
             <div className="truncate text-sm font-semibold">{title}</div>
             <div className="hidden text-[11px] text-slate-500 sm:block">
-              LeadPilot AI · Demo workspace · Phase 5
+              LeadPilot AI · Demo workspace · Phase 6
             </div>
           </div>
 
