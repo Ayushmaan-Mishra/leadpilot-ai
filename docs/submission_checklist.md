@@ -18,7 +18,7 @@ Mapped from the Prewise assignment to this repository. Status is what is actuall
 | Reflection | `docs/reflection.md` | Completed |
 | AI assistance disclosure | `docs/ai_assistance.md` and README | Completed |
 | Post-benchmark checks | `evaluation/reports/post_benchmark/` | Completed |
-| Public GitHub repository | https://github.com/mishrayush0410/leadpilot-ai | Completed |
+| Public GitHub repository | https://github.com/Ayushmaan-Mishra/leadpilot-ai | Completed |
 | 3–5 minute demo video | Script only: `docs/demo_script.md`. Not recorded. | Pending |
 | Submission form | Not submitted | Pending |
 
